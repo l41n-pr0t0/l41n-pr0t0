@@ -52,11 +52,11 @@ THEMES = {
     },
     # The LainWired KDE colour scheme on the desktop: indigo night, violet accent.
     "lainwired": {
-        "ink": "#141426", "panel": "#1a1a30", "line": "#3a3458",
+        "ink": "#000000", "panel": "#0c0c12", "line": "#3a3458",   # AMOLED black, from LainAmoled
         "red": "#a78bfa", "red_hi": "#c4b2fd", "red_dk": "#3b2a6e",
         "paper": "#f2ebff", "text": "#ddd4f0", "muted": "#aa96c8", "dim": "#7a6e96",
         "nixie": "#ff6b9d", "nixie_core": "#ffd6e5",
-        "wire": "#3a3458", "fill": "#1e1a34", "pit": "#241f3a",
+        "wire": "#3a3458", "fill": "#0a0a0e", "pit": "#0c0c12",
         "ramp": ["#a78bfa", "#f2ebff", "#67e8f9", "#ff6b9d", "#f0c060"],
     },
 }

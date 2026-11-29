@@ -9,66 +9,66 @@
 <defs><filter id="grain" x="0" y="0" width="100%" height="100%">
 <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/>
 <feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .55 0"/></filter></defs>
-<rect x=".5" y=".5" width="479" height="483" rx="8" fill="#141426" stroke="#3a3458"/>
+<rect x=".5" y=".5" width="479" height="483" rx="8" fill="#000000" stroke="#3a3458"/>
 <text x="20" y="40" class="bebas" font-size="20" fill="#c4b2fd" text-anchor="start" letter-spacing="3" >LANGUAGES</text>
 <text x="460" y="40" class="plex" font-size="11" fill="#7a6e96" text-anchor="end" letter-spacing="2" >01</text>
-<rect x="20" y="54" width="76" height="30" rx="3" fill="#1a1a30" stroke="#c4b2fd"/>
+<rect x="20" y="54" width="76" height="30" rx="3" fill="#0c0c12" stroke="#c4b2fd"/>
 <text x="58.2" y="74" class="plex" font-size="14" fill="#f2ebff" text-anchor="middle" letter-spacing="0" >Python</text>
-<rect x="104.4" y="54" width="60" height="30" rx="3" fill="#1a1a30" stroke="#c4b2fd"/>
+<rect x="104.4" y="54" width="60" height="30" rx="3" fill="#0c0c12" stroke="#c4b2fd"/>
 <text x="134.20000000000002" y="74" class="plex" font-size="14" fill="#f2ebff" text-anchor="middle" letter-spacing="0" >Java</text>
-<rect x="172.0" y="54" width="60" height="30" rx="3" fill="#1a1a30" stroke="#c4b2fd"/>
+<rect x="172.0" y="54" width="60" height="30" rx="3" fill="#0c0c12" stroke="#c4b2fd"/>
 <text x="201.8" y="74" class="plex" font-size="14" fill="#f2ebff" text-anchor="middle" letter-spacing="0" >Rust</text>
-<rect x="239.6" y="54" width="34" height="30" rx="3" fill="#1a1a30" stroke="#3a3458"/>
+<rect x="239.6" y="54" width="34" height="30" rx="3" fill="#0c0c12" stroke="#3a3458"/>
 <text x="256.8" y="74" class="plex" font-size="14" fill="#ddd4f0" text-anchor="middle" letter-spacing="0" >C</text>
-<rect x="282.0" y="54" width="51" height="30" rx="3" fill="#1a1a30" stroke="#3a3458"/>
+<rect x="282.0" y="54" width="51" height="30" rx="3" fill="#0c0c12" stroke="#3a3458"/>
 <text x="307.6" y="74" class="plex" font-size="14" fill="#ddd4f0" text-anchor="middle" letter-spacing="0" >C++</text>
-<rect x="341.2" y="54" width="110" height="30" rx="3" fill="#1a1a30" stroke="#3a3458"/>
+<rect x="341.2" y="54" width="110" height="30" rx="3" fill="#0c0c12" stroke="#3a3458"/>
 <text x="396.2" y="74" class="plex" font-size="14" fill="#ddd4f0" text-anchor="middle" letter-spacing="0" >TypeScript</text>
-<rect x="20" y="94" width="110" height="30" rx="3" fill="#1a1a30" stroke="#3a3458"/>
+<rect x="20" y="94" width="110" height="30" rx="3" fill="#0c0c12" stroke="#3a3458"/>
 <text x="75.0" y="114" class="plex" font-size="14" fill="#ddd4f0" text-anchor="middle" letter-spacing="0" >JavaScript</text>
-<rect x="138.0" y="94" width="60" height="30" rx="3" fill="#1a1a30" stroke="#3a3458"/>
+<rect x="138.0" y="94" width="60" height="30" rx="3" fill="#0c0c12" stroke="#3a3458"/>
 <text x="167.8" y="114" class="plex" font-size="14" fill="#ddd4f0" text-anchor="middle" letter-spacing="0" >HTML</text>
-<rect x="205.6" y="94" width="51" height="30" rx="3" fill="#1a1a30" stroke="#3a3458"/>
+<rect x="205.6" y="94" width="51" height="30" rx="3" fill="#0c0c12" stroke="#3a3458"/>
 <text x="231.2" y="114" class="plex" font-size="14" fill="#ddd4f0" text-anchor="middle" letter-spacing="0" >CSS</text>
 <text x="20" y="160" class="bebas" font-size="20" fill="#c4b2fd" text-anchor="start" letter-spacing="3" >MACHINE LEARNING</text>
 <text x="460" y="160" class="plex" font-size="11" fill="#7a6e96" text-anchor="end" letter-spacing="2" >02</text>
-<rect x="20" y="174" width="85" height="30" rx="3" fill="#1a1a30" stroke="#c4b2fd"/>
+<rect x="20" y="174" width="85" height="30" rx="3" fill="#0c0c12" stroke="#c4b2fd"/>
 <text x="62.400000000000006" y="194" class="plex" font-size="14" fill="#f2ebff" text-anchor="middle" letter-spacing="0" >PyTorch</text>
-<rect x="112.80000000000001" y="174" width="110" height="30" rx="3" fill="#1a1a30" stroke="#3a3458"/>
+<rect x="112.80000000000001" y="174" width="110" height="30" rx="3" fill="#0c0c12" stroke="#3a3458"/>
 <text x="167.8" y="194" class="plex" font-size="14" fill="#ddd4f0" text-anchor="middle" letter-spacing="0" >TensorFlow</text>
-<rect x="230.8" y="174" width="68" height="30" rx="3" fill="#1a1a30" stroke="#3a3458"/>
+<rect x="230.8" y="174" width="68" height="30" rx="3" fill="#0c0c12" stroke="#3a3458"/>
 <text x="264.8" y="194" class="plex" font-size="14" fill="#ddd4f0" text-anchor="middle" letter-spacing="0" >NumPy</text>
-<rect x="306.8" y="174" width="76" height="30" rx="3" fill="#1a1a30" stroke="#3a3458"/>
+<rect x="306.8" y="174" width="76" height="30" rx="3" fill="#0c0c12" stroke="#3a3458"/>
 <text x="345.0" y="194" class="plex" font-size="14" fill="#ddd4f0" text-anchor="middle" letter-spacing="0" >Pandas</text>
-<rect x="20" y="214" width="85" height="30" rx="3" fill="#1a1a30" stroke="#3a3458"/>
+<rect x="20" y="214" width="85" height="30" rx="3" fill="#0c0c12" stroke="#3a3458"/>
 <text x="62.400000000000006" y="234" class="plex" font-size="14" fill="#ddd4f0" text-anchor="middle" letter-spacing="0" >Jupyter</text>
 <text x="20" y="280" class="bebas" font-size="20" fill="#c4b2fd" text-anchor="start" letter-spacing="3" >WEB AND BACKEND</text>
 <text x="460" y="280" class="plex" font-size="11" fill="#7a6e96" text-anchor="end" letter-spacing="2" >03</text>
-<rect x="20" y="294" width="85" height="30" rx="3" fill="#1a1a30" stroke="#3a3458"/>
+<rect x="20" y="294" width="85" height="30" rx="3" fill="#0c0c12" stroke="#3a3458"/>
 <text x="62.400000000000006" y="314" class="plex" font-size="14" fill="#ddd4f0" text-anchor="middle" letter-spacing="0" >FastAPI</text>
-<rect x="112.80000000000001" y="294" width="68" height="30" rx="3" fill="#1a1a30" stroke="#3a3458"/>
+<rect x="112.80000000000001" y="294" width="68" height="30" rx="3" fill="#0c0c12" stroke="#3a3458"/>
 <text x="146.8" y="314" class="plex" font-size="14" fill="#ddd4f0" text-anchor="middle" letter-spacing="0" >Flask</text>
-<rect x="188.8" y="294" width="85" height="30" rx="3" fill="#1a1a30" stroke="#3a3458"/>
+<rect x="188.8" y="294" width="85" height="30" rx="3" fill="#0c0c12" stroke="#3a3458"/>
 <text x="231.20000000000002" y="314" class="plex" font-size="14" fill="#ddd4f0" text-anchor="middle" letter-spacing="0" >Node.js</text>
-<rect x="281.6" y="294" width="93" height="30" rx="3" fill="#1a1a30" stroke="#3a3458"/>
+<rect x="281.6" y="294" width="93" height="30" rx="3" fill="#0c0c12" stroke="#3a3458"/>
 <text x="328.20000000000005" y="314" class="plex" font-size="14" fill="#ddd4f0" text-anchor="middle" letter-spacing="0" >Three.js</text>
-<rect x="382.8" y="294" width="68" height="30" rx="3" fill="#1a1a30" stroke="#3a3458"/>
+<rect x="382.8" y="294" width="68" height="30" rx="3" fill="#0c0c12" stroke="#3a3458"/>
 <text x="416.8" y="314" class="plex" font-size="14" fill="#ddd4f0" text-anchor="middle" letter-spacing="0" >MySQL</text>
 <text x="20" y="360" class="bebas" font-size="20" fill="#c4b2fd" text-anchor="start" letter-spacing="3" >SYSTEMS</text>
 <text x="460" y="360" class="plex" font-size="11" fill="#7a6e96" text-anchor="end" letter-spacing="2" >04</text>
-<rect x="20" y="374" width="68" height="30" rx="3" fill="#1a1a30" stroke="#c4b2fd"/>
+<rect x="20" y="374" width="68" height="30" rx="3" fill="#0c0c12" stroke="#c4b2fd"/>
 <text x="54.0" y="394" class="plex" font-size="14" fill="#f2ebff" text-anchor="middle" letter-spacing="0" >Linux</text>
-<rect x="96.0" y="374" width="68" height="30" rx="3" fill="#1a1a30" stroke="#c4b2fd"/>
+<rect x="96.0" y="374" width="68" height="30" rx="3" fill="#0c0c12" stroke="#c4b2fd"/>
 <text x="130.0" y="394" class="plex" font-size="14" fill="#f2ebff" text-anchor="middle" letter-spacing="0" >NixOS</text>
-<rect x="172.0" y="374" width="110" height="30" rx="3" fill="#1a1a30" stroke="#3a3458"/>
+<rect x="172.0" y="374" width="110" height="30" rx="3" fill="#0c0c12" stroke="#3a3458"/>
 <text x="227.0" y="394" class="plex" font-size="14" fill="#ddd4f0" text-anchor="middle" letter-spacing="0" >KDE Plasma</text>
-<rect x="290.0" y="374" width="60" height="30" rx="3" fill="#1a1a30" stroke="#3a3458"/>
+<rect x="290.0" y="374" width="60" height="30" rx="3" fill="#0c0c12" stroke="#3a3458"/>
 <text x="319.8" y="394" class="plex" font-size="14" fill="#ddd4f0" text-anchor="middle" letter-spacing="0" >ROS2</text>
-<rect x="357.6" y="374" width="51" height="30" rx="3" fill="#1a1a30" stroke="#3a3458"/>
+<rect x="357.6" y="374" width="51" height="30" rx="3" fill="#0c0c12" stroke="#3a3458"/>
 <text x="383.20000000000005" y="394" class="plex" font-size="14" fill="#ddd4f0" text-anchor="middle" letter-spacing="0" >Git</text>
-<rect x="20" y="414" width="60" height="30" rx="3" fill="#1a1a30" stroke="#3a3458"/>
+<rect x="20" y="414" width="60" height="30" rx="3" fill="#0c0c12" stroke="#3a3458"/>
 <text x="49.8" y="434" class="plex" font-size="14" fill="#ddd4f0" text-anchor="middle" letter-spacing="0" >Bash</text>
-<rect x="87.6" y="414" width="60" height="30" rx="3" fill="#1a1a30" stroke="#3a3458"/>
+<rect x="87.6" y="414" width="60" height="30" rx="3" fill="#0c0c12" stroke="#3a3458"/>
 <text x="117.39999999999999" y="434" class="plex" font-size="14" fill="#ddd4f0" text-anchor="middle" letter-spacing="0" >fish</text>
 <text x="460" y="468" class="plex" font-size="10" fill="#7a6e96" text-anchor="end" letter-spacing="2" >OUTLINED = PRIMARY</text>
 <rect x="1" y="1" width="478" height="482" rx="8" filter="url(#grain)" opacity=".045" pointer-events="none"/>
