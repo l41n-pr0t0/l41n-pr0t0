@@ -1625,6 +1625,23 @@ def update_readme_pinned(pinned):
         print("  updated README.md pinned block")
 
 
+def bust_cache():
+    """Stamp every local asset link in README.md with a hash of the file, so a changed card
+    gets a new URL and no browser keeps showing the old picture."""
+    if not README.exists():
+        return
+    src = README.read_text(encoding="utf-8")
+
+    def stamp(m):
+        f = ROOT / m.group(1)
+        return f"{m.group(1)}?v={hashlib.sha1(f.read_bytes()).hexdigest()[:8]}" if f.exists() else m.group(0)
+
+    new = re.sub(r"(assets/[\w./-]+\.(?:svg|png|jpg|gif))(?:\?v=\w+)?", stamp, src)
+    if new != src:
+        README.write_text(new, encoding="utf-8")
+        print("  stamped README.md asset links")
+
+
 # --------------------------------------------------------------------------- #
 # --sync-system: read this machine into status.yml
 # --------------------------------------------------------------------------- #
@@ -1749,6 +1766,7 @@ def main():
                     f.unlink()
                     print(f"  removed stale {f.relative_to(ROOT)}")
         update_readme_pinned(pinned)
+    bust_cache()
     print("done")
 
 
