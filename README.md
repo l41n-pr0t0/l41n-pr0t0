@@ -1,9 +1,6 @@
-<a href="https://harshulkala.dpdns.org">
-  <picture><source media="(min-width: 701px)" srcset="assets/hero.svg"><img src="assets/m/hero.svg" width="100%" alt="Harshul Kala | Navi (l41n-pr0t0). CSE undergraduate at RV University working on AI, machine learning and Linux systems."></picture>
-</a>
+<picture><source media="(min-width: 701px)" srcset="assets/hero.svg"><img src="assets/m/hero.svg" width="100%" alt="Harshul Kala | Navi (l41n-pr0t0). CSE undergraduate at RV University working on AI, machine learning and Linux systems."></picture>
 
 <p align="center">
-  <a href="https://harshulkala.dpdns.org"><img src="https://img.shields.io/badge/Node-harshulkala.dpdns.org-c8102e?style=for-the-badge&labelColor=0b0b0b" alt="Website harshulkala.dpdns.org"></a>
   <a href="https://in.linkedin.com/in/haru-l41n-pr0t0"><img src="https://img.shields.io/badge/LinkedIn-haru--l41n--pr0t0-c8102e?style=for-the-badge&labelColor=0b0b0b&logo=linkedin&logoColor=f4f2ed" alt="LinkedIn haru-l41n-pr0t0"></a>
   <img src="https://img.shields.io/badge/Discord-lain__0x00.navi-c8102e?style=for-the-badge&labelColor=0b0b0b&logo=discord&logoColor=f4f2ed" alt="Discord lain_0x00.navi">
 </p>
@@ -15,10 +12,8 @@
 
 <picture><source media="(min-width: 701px)" srcset="assets/layer-02.svg"><img src="assets/m/layer-02.svg" width="100%" alt="Layer 02, Forest of Temptation: pinned repositories"></picture>
 <!--PINNED:START-->
-<a href="https://github.com/l41n-pr0t0/Enigmaa"><picture><source media="(min-width: 701px)" srcset="assets/pinned/Enigmaa.svg"><img src="assets/m/pinned/Enigmaa.svg" width="100%" alt="Enigmaa repository card"></picture></a>
-<a href="https://github.com/l41n-pr0t0/l41n-pr0t0"><picture><source media="(min-width: 701px)" srcset="assets/pinned/l41n-pr0t0.svg"><img src="assets/m/pinned/l41n-pr0t0.svg" width="100%" alt="l41n-pr0t0 repository card"></picture></a>
-<a href="https://github.com/l41n-pr0t0/TouchpadFlow"><picture><source media="(min-width: 701px)" srcset="assets/pinned/TouchpadFlow.svg"><img src="assets/m/pinned/TouchpadFlow.svg" width="100%" alt="TouchpadFlow repository card"></picture></a>
-<a href="https://github.com/l41n-pr0t0/Fedora-2026"><picture><source media="(min-width: 701px)" srcset="assets/pinned/Fedora-2026.svg"><img src="assets/m/pinned/Fedora-2026.svg" width="100%" alt="Fedora-2026 repository card"></picture></a>
+<a href="https://github.com/l41n-pr0t0/Enigmaa"><picture><source media="(min-width: 701px)" srcset="assets/pinned/Enigmaa.svg"><img src="assets/m/pinned/Enigmaa.svg" width="49%" alt="Enigmaa repository card"></picture></a> <a href="https://github.com/l41n-pr0t0/l41n-pr0t0"><picture><source media="(min-width: 701px)" srcset="assets/pinned/l41n-pr0t0.svg"><img src="assets/m/pinned/l41n-pr0t0.svg" width="49%" alt="l41n-pr0t0 repository card"></picture></a>
+<a href="https://github.com/l41n-pr0t0/TouchpadFlow"><picture><source media="(min-width: 701px)" srcset="assets/pinned/TouchpadFlow.svg"><img src="assets/m/pinned/TouchpadFlow.svg" width="49%" alt="TouchpadFlow repository card"></picture></a> <a href="https://github.com/l41n-pr0t0/Fedora-2026"><picture><source media="(min-width: 701px)" srcset="assets/pinned/Fedora-2026.svg"><img src="assets/m/pinned/Fedora-2026.svg" width="49%" alt="Fedora-2026 repository card"></picture></a>
 <!--PINNED:END-->
 
 <picture><source media="(min-width: 701px)" srcset="assets/layer-03.svg"><img src="assets/m/layer-03.svg" width="100%" alt="Layer 03, Great Fault: toolkit"></picture>
@@ -34,7 +29,6 @@
 <picture><source media="(min-width: 701px)" srcset="assets/layer-06.svg"><img src="assets/m/layer-06.svg" width="100%" alt="Layer 06, Capital of the Unreturned: contact"></picture>
 
 <p align="center">
-  <a href="https://harshulkala.dpdns.org"><img src="assets/contact/website.svg" height="52" alt="Website: harshulkala.dpdns.org"></a>
   <a href="https://in.linkedin.com/in/haru-l41n-pr0t0"><img src="assets/contact/linkedin.svg" height="52" alt="LinkedIn: haru-l41n-pr0t0"></a>
   <img src="assets/contact/discord.svg" height="52" alt="Discord: lain_0x00.navi">
 </p>

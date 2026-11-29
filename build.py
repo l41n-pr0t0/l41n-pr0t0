@@ -258,7 +258,7 @@ query($login:String!){
     }
     contributionsCollection{contributionCalendar{totalContributions}}
     pinnedItems(first:6, types:REPOSITORY){nodes{... on Repository{
-      name description url homepageUrl stargazerCount forkCount pushedAt isFork
+      name description url homepageUrl openGraphImageUrl usesCustomOpenGraphImage stargazerCount forkCount pushedAt isFork
       parent{nameWithOwner}
       repositoryTopics(first:6){nodes{topic{name}}}
       languages(first:5, orderBy:{field:SIZE, direction:DESC}){totalSize edges{size node{name}}}
@@ -383,6 +383,7 @@ def fetch_github():
                     "topics": [t["topic"]["name"] for t in r["repositoryTopics"]["nodes"]],
                     "languages": [(e["node"]["name"], e["size"] / total) for e in r["languages"]["edges"]],
                     "readme": (r.get("readme") or {}).get("text", ""),
+                    "og_image": r["openGraphImageUrl"] if r.get("usesCustomOpenGraphImage") else None,
                 })
             return stats, pinned
         except Exception as e:  # fall through to the REST/scrape path
@@ -902,13 +903,11 @@ def about_card(st):
 RAMP = ["#c8102e", "#f4f2ed", "#9e9c97", "#5f5d59", "#7d0e1b"]
 
 
-def project_card(i, r, override, mobile=False):
-    W = 1000
+def pick_text(r, override):
+    """Tagline and summary for a pinned repo: README headline / About section, then the
+    description; status.yml overrides win."""
     rd_tag, rd_sum = readme_summary(r.get("readme", ""), r["name"])
     desc = clean(r.get("description"))
-    # Tagline: README headline, else a short description.
-    # Summary: README About/Overview section, else the description, else the
-    # first real paragraph of the README.
     if rd_tag:
         tagline = rd_tag
     elif desc and len(desc) <= 80:
@@ -925,62 +924,124 @@ def project_card(i, r, override, mobile=False):
     summary = clean(override.get("summary")) or summary
     if summary == tagline:
         summary = ""
-    if not tagline and not summary:
-        tagline = "No transmission recorded."
-    tagline = clip(tagline, 78)
-    if mobile:
-        return project_m(i, r, tagline, summary, f"{r['name']}: {tagline}. {summary}")
-    sum_lines = wrap(summary, 96, 3) if summary else []
-    H = 178 + 16 * max(0, len(sum_lines) - 1) + (30 if r.get("topics") else 0)
-    n_lang = len(r.get("languages") or [])
-    H = max(H, 166 + 18 * ((min(n_lang, 4) + 1) // 2))
+    return tagline, summary
 
-    pushed = (r.get("pushed") or "")[:10]
-    body = [
-        text(36, 46, f"PINNED · {i:02d}", "bebas", 14, C["red_hi"], ls=4),
-        text(160, 45, f"WORLD LINE {world_line(r['name'])}", "plex", 9, C["nixie"], ls=2),
-        text(380, 45, f"RELIC  {relic_grade(r.get('stars'), r.get('forks')).upper()}", "plex", 9, C["muted"], ls=2),
-        text(36, 90, r["name"], "bebas", 42, C["paper"], ls=1),
-        text(36, 118, tagline, "play", 15.5, C["text"]),
-    ]
-    y = 144 if tagline else 120
-    for line in sum_lines:
-        body.append(text(36, y, line, "plex", 10.5, C["muted"]))
-        y += 16
-    if r.get("topics"):
-        x = 36
-        y += 8
-        for t in r["topics"][:6]:
-            t = clean(t)
-            w = len(t) * 5.4 + 18
-            body.append(f'<rect x="{x}" y="{y}" width="{w:.0f}" height="18" rx="2" fill="none" stroke="{C["line"]}"/>')
-            body.append(text(x + w / 2, y + 12.5, t, "plex", 9, C["text"], "middle"))
-            x += w + 8
 
-    # Right panel: composition bar in bronze tones + meta
-    px, pw = 690, 274
-    body.append(f'<line x1="666" y1="30" x2="666" y2="{H-30}" stroke="{C["line"]}"/>')
-    body.append(text(px, 46, "LAST TRANSMISSION", "plex", 8, C["muted"], ls=3))
-    body.append(text(px + pw, 46, pushed, "plex", 8, C["text"], "end", ls=2))
-    body.append(text(px, 80, "COMPOSITION", "plex", 8, C["muted"], ls=3))
-    langs = r.get("languages") or []
-    x = px
-    for j, (name, frac) in enumerate(langs):
-        w = max(2, pw * frac)
-        body.append(f'<rect x="{x:.1f}" y="88" width="{w:.1f}" height="6" fill="{RAMP[j % 5]}"/>')
-        x += w
-    if not langs:
-        body.append(f'<rect x="{px}" y="88" width="{pw}" height="6" fill="{C["line"]}"/>')
-    for j, (name, frac) in enumerate(langs[:4]):
-        lx = px + (j % 2) * 140
-        ly = 114 + (j // 2) * 18
-        body.append(f'<rect x="{lx}" y="{ly-7}" width="7" height="7" fill="{RAMP[j % 5]}"/>')
-        body.append(text(lx + 13, ly, f"{clean(name)} {frac*100:.1f}%", "plex", 9.5, C["text"]))
-    meta = f"STARS {r.get('stars',0)}  ·  FORKS {r.get('forks',0)}"
-    body.append(text(px, H - 34, meta, "plex", 8.5, C["text"], ls=2))
-    body.append(text(px + pw, H - 34, "OPEN →", "plex", 8.5, C["red_hi"], "end", ls=2))
-    title = f"{r['name']}: {tagline}. {summary}"
-    return svg_doc(W, H, "\n".join(body), ("Bebas", "Plex", "Playfair"), title=title)
+COVER_W, COVER_H = 952, 496   # 2x the tile's cover slot
+
+
+def _cover_urls(r):
+    md = re.sub(r"```.*?```|<!--.*?-->", "", r.get("readme") or "", flags=re.S)
+    for m in re.finditer(r'<img[^>]+src=["\']([^"\']+)["\']|!\[[^\]]*\]\(\s*<?([^)\s>]+)', md):
+        u = m.group(1) or m.group(2)
+        low = u.lower()
+        if "shields.io" in low or "badge" in low or re.search(r"\.svg(\?|#|$)", low):
+            continue
+        if u.startswith("//"):
+            u = "https:" + u
+        elif not u.startswith("http"):
+            u = f"https://raw.githubusercontent.com/{USER}/{r['name']}/HEAD/{u.lstrip('./')}"
+        yield re.sub(r"github\.com/([^/]+/[^/]+)/blob/", r"raw.githubusercontent.com/\1/", u)
+
+
+def pinned_cover(r):
+    """data: URI of the repo's cover (custom social preview, else the first screenshot in its
+    README), cropped to the tile. Cached in assets/pinned/covers so a failed download or a
+    missing Pillow keeps the last good one. None means draw the generated cover."""
+    cache = PINNED_DIR / "covers" / f"{r['name']}.jpg"
+    urls = ([r["og_image"]] if r.get("og_image") else []) + list(_cover_urls(r))
+    try:
+        from io import BytesIO
+        from PIL import Image, ImageOps
+    except ImportError:
+        urls = []
+    for u in urls[:4]:
+        try:
+            req = urllib.request.Request(u, headers={"User-Agent": "wired-navi-profile-builder"})
+            with urllib.request.urlopen(req, timeout=20) as f:
+                im = Image.open(BytesIO(f.read(20_000_000)))
+            im.seek(0)   # first frame of a GIF
+            im = ImageOps.fit(im.convert("RGB"), (COVER_W, COVER_H), Image.LANCZOS, centering=(.5, .35))
+            buf = BytesIO()
+            im.save(buf, "JPEG", quality=78, optimize=True)
+            cache.parent.mkdir(parents=True, exist_ok=True)
+            if not cache.exists() or cache.read_bytes() != buf.getvalue():
+                cache.write_bytes(buf.getvalue())
+                print(f"  wrote {cache.relative_to(ROOT)}")
+            break
+        except Exception as e:
+            print(f"  cover {u} skipped ({e})", file=sys.stderr)
+    return b64(cache, "image/jpeg") if cache.exists() else None
+
+
+def star(cx, cy, r, col):
+    pts = " ".join(f"{cx + math.sin(k * math.pi / 5) * (r if k % 2 == 0 else r * .45):.1f},"
+                   f"{cy - math.cos(k * math.pi / 5) * (r if k % 2 == 0 else r * .45):.1f}" for k in range(10))
+    return f'<polygon points="{pts}" fill="none" stroke="{col}" stroke-width="1.2" stroke-linejoin="round"/>'
+
+
+def cover_slot(r, x, y, w, h, uid, big):
+    """The picture at the top of a tile: the repo's own image, else a generated one."""
+    clip = f'<clipPath id="{uid}"><rect x="{x}" y="{y}" width="{w}" height="{h}" rx="6"/></clipPath>'
+    if r.get("cover"):
+        inner = f'<image x="{x}" y="{y}" width="{w}" height="{h}" preserveAspectRatio="xMidYMid slice" xlink:href="{r["cover"]}"/>'
+    else:
+        langs = r.get("languages") or []
+        inner = [f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{C["panel"]}"/>',
+                 f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="url(#{uid}s)"/>']
+        name = r["name"].upper()
+        fs = min(h * .62, (w - 24) / max(1, len(name) * .42))
+        inner.append(text(x + 14, y + h - 22, name, "bebas", round(fs), "none", ls=1,
+                          extra=f'stroke="{C["red"]}" stroke-width="1.2" opacity=".9"'))
+        inner.append(text(x + w - 12, y + (22 if big else 16), f"WORLD LINE {world_line(r['name'])}", "plex",
+                          10 if big else 9, C["nixie"], "end", ls=1.5))
+        bx = x
+        for j, (_, frac) in enumerate(langs):
+            bw = max(2, w * frac)
+            inner.append(f'<rect x="{bx:.1f}" y="{y + h - 6}" width="{bw:.1f}" height="6" fill="{RAMP[j % 5]}"/>')
+            bx += bw
+        inner = "".join(inner)
+        clip += (f'<pattern id="{uid}s" width="4" height="4" patternUnits="userSpaceOnUse">'
+                 f'<rect width="4" height="1" fill="{C["line"]}" opacity=".5"/></pattern>')
+    return clip, (f'<g clip-path="url(#{uid})">{inner}</g>'
+                  f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="6" fill="none" stroke="{C["line"]}"/>')
+
+
+def project_card(i, r, override, mobile=False):
+    """A pinned repo as a tile: picture on top, then name and stars, one or two lines of
+    what it is, and its languages as pills. Two tiles sit side by side in the README."""
+    tagline, summary = pick_text(r, override)
+    blurb = ". ".join(x.rstrip(".") for x in (tagline, summary) if x) or "No transmission recorded."
+    title = f"{r['name']}: {blurb}"
+    langs = [clean(n) for n, _ in (r.get("languages") or [])]
+    if mobile:   # drawn 240 wide: on a phone each tile is about half the screen
+        W, H = 240, 206
+        defs, cov = cover_slot(r, 8, 8, 224, 124, "cv", False)
+        name = r["name"] if len(r["name"]) <= 20 else r["name"][:19] + "."
+        meta = f"{r.get('stars', 0)}" + (f"  ·  {langs[0]}" if langs else "")
+        body = [cov, text(12, 166, name, "bebas", 24, C["paper"], ls=.5),
+                star(18, 186, 6, C["muted"]), text(30, 191, meta, "plex", 13, C["text"])]
+        return svg_doc(W, H, "\n".join(body), ("Bebas", "Plex"), defs, title)
+    W, H = 500, 416
+    defs, cov = cover_slot(r, 12, 12, 476, 248, "cv", True)
+    stars = str(r.get("stars", 0))
+    sx = 476 - len(stars) * 8.4
+    body = [cov,
+            text(24, 302, f"{i:02d}", "bebas", 22, C["red_hi"], ls=1),
+            text(52, 303, clip(r["name"], 26), "bebas", 32, C["paper"], ls=.5),
+            star(sx - 12, 291, 7.5, C["muted"]),
+            text(476, 297, stars, "plex", 14, C["text"], "end")]
+    for k, line in enumerate(wrap(blurb, 62, 2)):
+        body.append(text(24, 330 + k * 20, line, "plex", 12.5, C["muted"]))
+    x = 24
+    for name in langs[:4]:
+        w = len(name) * 7 + 26
+        if x + w > 476:
+            break
+        body.append(f'<rect x="{x}" y="{H-50}" width="{w:.0f}" height="26" rx="13" fill="none" stroke="{C["line"]}"/>')
+        body.append(text(x + w / 2, H - 33, name, "plex", 11.5, C["text"], "middle"))
+        x += w + 8
+    return svg_doc(W, H, "\n".join(body), ("Bebas", "Plex"), defs, title)
 
 
 def toolkit_card(st):
@@ -1176,179 +1237,87 @@ def signal_card(st, stats, today, mobile=False):
     return svg_doc(W, H, "\n".join(body), ("Bebas", "Plex", "Cutive"), NIXIE_DEFS, title)
 
 
-def _vein_tree(rng, x, y, ang, length, width, depth, out, max_depth=3):
-    """Branching, wandering vein. Appends (path, width, depth)."""
-    pts, a = [(x, y)], ang
-    for _ in range(4):
-        a += rng.uniform(-.4, .4)
-        x += math.cos(a) * length / 4
-        y += math.sin(a) * length / 4
-        pts.append((x, y))
-    d = f"M{pts[0][0]:.1f} {pts[0][1]:.1f} " + " ".join(
-        f"Q{pts[k][0]:.1f} {pts[k][1]:.1f} {(pts[k][0]+pts[k+1][0])/2:.1f} {(pts[k][1]+pts[k+1][1])/2:.1f}"
-        for k in range(1, len(pts) - 1)) + f" L{pts[-1][0]:.1f} {pts[-1][1]:.1f}"
-    out.append((d, width, depth))
-    if depth < max_depth:
-        for k in range(1, len(pts)):
-            if rng.random() < .55:
-                _vein_tree(rng, pts[k][0], pts[k][1], a + rng.choice((-1, 1)) * rng.uniform(.45, 1.0),
-                           length * .55, width * .6, depth + 1, out, max_depth)
+def wired_eye(ex, ey, hw, hh, uid="e"):
+    """An eye drawn as CRT scan lines, as if the Wired were rendering it on a monitor:
+    grey sclera rows, red iris rows, an ink pupil. It looks around, blinks, and now and
+    then a band of rows tears sideways. No scripts on GitHub, so it can't follow the
+    cursor. Frame 0 is the open eye."""
+    gap = 4
+    ir, pr = hh * .82, hh * .32
+    rows = range(-int(hh // gap) * gap, int(hh) + 1, gap)
 
+    def seg(y, x0, x1, col, w, op=1):
+        return (f'<line x1="{x0:.1f}" y1="{y}" x2="{x1:.1f}" y2="{y}" stroke="{col}" '
+                f'stroke-width="{w}" opacity="{op}"/>') if x1 > x0 else ""
 
-def _qpt(p0, p1, p2, t):
-    return ((1-t)**2*p0[0] + 2*(1-t)*t*p1[0] + t*t*p2[0], (1-t)**2*p0[1] + 2*(1-t)*t*p1[1] + t*t*p2[1])
+    sclera = []
+    for dy in rows:
+        half = hw * math.sqrt(max(0, 1 - abs(dy) / hh))
+        shade = .35 + .45 * (1 - abs(dy) / hh) if dy > -hh * .5 else .25   # upper lid casts a shadow
+        sclera.append(seg(ey + dy, ex - half, ex + half, C["muted"], 1.6, f"{shade:.2f}"))
+    iris = []
+    for dy in rows:
+        if abs(dy) >= ir:
+            continue
+        half = math.sqrt(ir * ir - dy * dy)
+        iris.append(seg(ey + dy, ex - half, ex + half, C["red"], 2.2))
+        ring = half - max(2.5, ir * .14)          # darker limbal ring at the edge
+        iris.append(seg(ey + dy, ex - half, ex - ring, C["red_dk"], 2.2))
+        iris.append(seg(ey + dy, ex + ring, ex + half, C["red_dk"], 2.2))
+        if abs(dy) < ir * .7:                     # hot band around the pupil
+            hot = math.sqrt(max(0, (ir * .7) ** 2 - dy * dy))
+            iris.append(seg(ey + dy, ex - hot, ex + hot, C["red_hi"], 2.2, ".8"))
+        if abs(dy) < pr:
+            p = math.sqrt(pr * pr - dy * dy)
+            iris.append(seg(ey + dy, ex - p, ex + p, C["ink"], 3.2))
+    hy = ey - round(pr * .6 / gap) * gap
+    iris.append(seg(hy, ex + pr * .25, ex + pr * .95, C["paper"], 2.6))
+    iris.append(seg(hy + gap, ex + pr * .35, ex + pr * .75, C["paper"], 2.6, ".6"))
 
+    def lens(up):   # eye outline; `up` is how high the upper lid sits
+        return f"M{ex-hw} {ey} Q{ex} {ey-2*up:.1f} {ex+hw} {ey} Q{ex} {ey+2*hh:.1f} {ex-hw} {ey}Z"
 
-def kakugan(ex, ey, s=1.0, uid="k"):
-    """A living kakugan: black sclera webbed with capillaries, a fibred red iris whose pupil
-    sometimes pinches to a slit, lashes, creased lids, raised veins crawling over the skin
-    and a slow tear of blood. GitHub serves SVG as an image with no scripts, so it can't
-    follow the cursor; it watches the page on its own. At frame 0 the eye is open."""
-    import random
-    rng = random.Random(7)
-    hw, hh = 62 * s, 40 * s
-    L, R, T, B = (ex - hw, ey), (ex + hw, ey), (ex, ey - hh), (ex, ey + hh)
-    eye = f"M{L[0]} {ey} Q{ex} {ey-hh} {R[0]} {ey} Q{ex} {ey+hh} {L[0]} {ey}Z"
-    ir = 22 * s
-    defs = (f'<radialGradient id="{uid}iris" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd0b0"/>'
-            f'<stop offset=".22" stop-color="#ff6a4a"/><stop offset=".55" stop-color="{C["red_hi"]}"/>'
-            f'<stop offset=".85" stop-color="{C["red"]}"/><stop offset="1" stop-color="#3a0008"/></radialGradient>'
-            f'<radialGradient id="{uid}scl" cx=".5" cy=".5" r=".65"><stop offset="0" stop-color="#2a0509"/>'
-            f'<stop offset=".6" stop-color="#0a0102"/><stop offset="1" stop-color="#000"/></radialGradient>'
-            f'<radialGradient id="{uid}sock" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#3a0610" stop-opacity=".75"/>'
-            f'<stop offset=".55" stop-color="#1a0306" stop-opacity=".5"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>'
-            f'<radialGradient id="{uid}shade" cx=".5" cy=".15" r=".8"><stop offset="0" stop-color="#000" stop-opacity=".75"/>'
-            f'<stop offset=".5" stop-color="#000" stop-opacity="0"/></radialGradient>'
-            f'<filter id="{uid}glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="{5*s:.1f}"/></filter>'
-            f'<filter id="{uid}soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="{.5*s:.2f}"/></filter>'
-            f'<clipPath id="{uid}clip"><path d="{eye}"/></clipPath>')
-    out = []
-    # bruised socket and lid creases
-    out.append(f'<ellipse cx="{ex}" cy="{ey+4*s}" rx="{hw*1.7:.1f}" ry="{hh*1.9:.1f}" fill="url(#{uid}sock)"/>')
-    for k, (lift, op) in enumerate([(24, .9), (34, .45)]):
-        out.append(f'<path d="M{L[0]+12*s:.1f} {ey-6*s:.1f} Q{ex} {ey-hh-lift*s:.1f} {R[0]-4*s:.1f} {ey-10*s:.1f}" fill="none" '
-                   f'stroke="{C["muted"] if k == 0 else C["dim"]}" stroke-width="{(1.1-k*.4)*s:.2f}" opacity="{op}" stroke-linecap="round"/>')
-    for k, drop in enumerate((14, 24)):
-        out.append(f'<path d="M{L[0]+18*s:.1f} {ey+10*s:.1f} Q{ex} {ey+hh+drop*s:.1f} {R[0]-16*s:.1f} {ey+10*s:.1f}" fill="none" '
-                   f'stroke="{C["dim"]}" stroke-width="{.8*s:.2f}" opacity="{.6-k*.25}" stroke-dasharray="{"" if k == 0 else f"{3*s:.0f} {2*s:.0f}"}"/>')
+    def lid(up):
+        return f"M{ex-hw} {ey} Q{ex} {ey-2*up:.1f} {ex+hw} {ey}"
 
-    # raised veins crawling out over the skin, mostly from the outer corners and under the eye
-    veins = []
-    for i in range(4):
-        _vein_tree(rng, R[0] - 2 * s, ey + rng.uniform(-5, 5) * s, rng.uniform(-.55, .55), rng.uniform(38, 58) * s, 1.8 * s, 0, veins, 2)
-        _vein_tree(rng, L[0] + 2 * s, ey + rng.uniform(-5, 5) * s, math.pi + rng.uniform(-.55, .55), rng.uniform(38, 58) * s, 1.8 * s, 0, veins, 2)
-    for t in (.32, .62):
-        px, py = _qpt((R[0], ey), (ex, ey + hh), (L[0], ey), t)
-        _vein_tree(rng, px, py + 3 * s, math.pi / 2 + rng.uniform(-.4, .4), rng.uniform(20, 30) * s, 1.1 * s, 1, veins, 2)
-    under = "".join(f'<path d="{d}" stroke="#000" stroke-width="{w+1.4*s:.2f}" opacity=".8"/>' for d, w, _ in veins)
-    over = "".join(f'<path d="{d}" stroke="{("#a00c26", "#7d0e1b", "#4a0712")[dep]}" stroke-width="{w:.2f}" '
-                   f'opacity="{(.95, .75, .55)[dep]}"/>' for d, w, dep in veins)
-    hi = "".join(f'<path d="{d}" stroke="#ff8a8a" stroke-width="{w*.28:.2f}" opacity=".45"/>' for d, w, dep in veins if dep == 0)
-    out.append(f'<g fill="none" stroke-linecap="round" stroke-linejoin="round">{under}{over}{hi}'
-               f'<animate attributeName="opacity" values="1;.62;1;.85;1" keyTimes="0;.18;.36;.5;1" dur="2.4s" repeatCount="indefinite"/></g>')
-
-    # the eyeball
-    caps = []
-    for i in range(7):
-        side = -1 if i % 2 else 1
-        _vein_tree(rng, ex + side * (hw - 4 * s), ey + rng.uniform(-10, 10) * s, (math.pi if side > 0 else 0) + rng.uniform(-.5, .5),
-                   rng.uniform(26, 44) * s, .9 * s, 1, caps, 3)
-    caps_svg = "".join(f'<path d="{d}" stroke="{C["red"] if dep < 2 else C["red_dk"]}" stroke-width="{w:.2f}" opacity=".85"/>'
-                       for d, w, dep in caps)
-    pts = [(0, 0), (-16, -3), (-16, -3), (12, 2), (12, 2), (3, -7), (3, -7), (-8, 6), (-8, 6), (0, 0), (0, 0), (19, -1), (19, -1), (0, 0)]
-    kts = [0, .10, .22, .23, .38, .39, .52, .53, .64, .65, .76, .77, .92, .93]
-    vals = ";".join(f"{x*s:.1f} {y*s:.1f}" for x, y in pts) + ";0 0"
-    kt = ";".join(f"{k:.2f}" for k in kts) + ";1"
-    fib = []
-    for k in range(96):
-        a = k * 2 * math.pi / 96 + rng.uniform(-.02, .02)
-        r0, r1 = 8 * s + rng.uniform(0, 2) * s, ir * rng.uniform(.72, .98)
-        col = rng.choice(("#ffb0a0", "#ff7060", C["red_dk"], "#7a0010", "#ffd8c8"))
-        fib.append(f'<path d="M{ex+math.cos(a)*r0:.1f} {ey+math.sin(a)*r0:.1f} L{ex+math.cos(a)*r1:.1f} {ey+math.sin(a)*r1:.1f}" '
-                   f'stroke="{col}" stroke-width="{rng.uniform(.35, .8)*s:.2f}" opacity="{rng.uniform(.35, .8):.2f}"/>')
-    collar = " ".join(f"{ex+math.cos(k*math.pi/14)*(10.5+(1.8 if k % 2 else -.6))*s:.1f},{ey+math.sin(k*math.pi/14)*(10.5+(1.8 if k % 2 else -.6))*s:.1f}"
-                      for k in range(28))
-    crypts = "".join(f'<ellipse cx="{ex+math.cos(a)*r:.1f}" cy="{ey+math.sin(a)*r:.1f}" rx="{1.4*s:.1f}" ry="{.7*s:.1f}" '
-                     f'transform="rotate({math.degrees(a):.0f} {ex+math.cos(a)*r:.1f} {ey+math.sin(a)*r:.1f})" fill="#2a0006" opacity=".7"/>'
-                     for a, r in [(rng.uniform(0, 6.28), rng.uniform(12, 18) * s) for _ in range(14)])
-    blink_k = "0;.30;.312;.326;.80;.812;.826;.838;.85;1"
-    out.append(
-        f'<g clip-path="url(#{uid}clip)">'
-        f'<path d="{eye}" fill="url(#{uid}scl)"/>'
-        f'<g fill="none" stroke-linecap="round">{caps_svg}</g>'
-        f'<g><animateTransform attributeName="transform" type="translate" values="{vals}" keyTimes="{kt}" dur="11s" repeatCount="indefinite"/>'
-        f'<circle cx="{ex}" cy="{ey}" r="{ir*1.25:.1f}" fill="{C["red"]}" opacity=".55" filter="url(#{uid}glow)"/>'
-        f'<circle cx="{ex}" cy="{ey}" r="{ir:.1f}" fill="url(#{uid}iris)"/>' + "".join(fib) + crypts +
-        f'<polygon points="{collar}" fill="none" stroke="#ffb090" stroke-width="{.7*s:.2f}" opacity=".55"/>'
-        f'<circle cx="{ex}" cy="{ey}" r="{ir:.1f}" fill="none" stroke="#1a0004" stroke-width="{3*s:.1f}"/>'
-        f'<circle cx="{ex}" cy="{ey}" r="{ir-2.2*s:.1f}" fill="none" stroke="#000" stroke-width="{1*s:.1f}" opacity=".5"/>'
-        # pupil: dilates, contracts, and every so often pinches into a slit
-        f'<ellipse cx="{ex}" cy="{ey}" rx="{7*s:.1f}" ry="{7*s:.1f}" fill="#000">'
-        f'<animate attributeName="rx" values="{7*s:.1f};{5*s:.1f};{5*s:.1f};{1.8*s:.1f};{1.8*s:.1f};{9.5*s:.1f};{7*s:.1f}" '
-        f'keyTimes="0;.15;.4;.45;.62;.72;1" dur="13s" repeatCount="indefinite"/>'
-        f'<animate attributeName="ry" values="{7*s:.1f};{5*s:.1f};{5*s:.1f};{9*s:.1f};{9*s:.1f};{9.5*s:.1f};{7*s:.1f}" '
-        f'keyTimes="0;.15;.4;.45;.62;.72;1" dur="13s" repeatCount="indefinite"/></ellipse>'
-        f'<ellipse cx="{ex+7*s:.1f}" cy="{ey-8*s:.1f}" rx="{3.4*s:.1f}" ry="{2.4*s:.1f}" fill="#fff" opacity=".92"/>'
-        f'<circle cx="{ex-6*s:.1f}" cy="{ey+7*s:.1f}" r="{1.2*s:.1f}" fill="#fff" opacity=".55"/></g>'
-        # wet line along the lower lid and shadow from the upper lid
-        f'<path d="{eye}" fill="url(#{uid}shade)"/>'
-        f'<path d="M{L[0]+8*s:.1f} {ey+3*s:.1f} Q{ex} {ey+hh-5*s:.1f} {R[0]-8*s:.1f} {ey+3*s:.1f}" fill="none" stroke="#fff" '
-        f'stroke-width="{.8*s:.2f}" opacity=".18"/>'
-        # eyelids: parked outside the eye, they snap shut for ~0.1 s; a double blink near the end
-        f'<g><animateTransform attributeName="transform" type="translate" '
-        f'values="0 {-hh};0 {-hh};0 0;0 {-hh};0 {-hh};0 0;0 {-hh};0 0;0 {-hh};0 {-hh}" '
-        f'keyTimes="{blink_k}" dur="9s" repeatCount="indefinite"/>'
-        f'<rect x="{L[0]}" y="{ey-hh}" width="{2*hw}" height="{hh}" fill="#120a0a"/>'
-        f'<path d="M{L[0]} {ey} Q{ex} {ey+7*s:.1f} {R[0]} {ey}" fill="none" stroke="{C["paper"]}" stroke-width="{1.5*s:.1f}"/></g>'
-        f'<g><animateTransform attributeName="transform" type="translate" '
-        f'values="0 {hh};0 {hh};0 0;0 {hh};0 {hh};0 0;0 {hh};0 0;0 {hh};0 {hh}" '
-        f'keyTimes="{blink_k}" dur="9s" repeatCount="indefinite"/>'
-        f'<rect x="{L[0]}" y="{ey}" width="{2*hw}" height="{hh}" fill="#120a0a"/></g>'
-        f'</g>')
-    # lid rims and lashes
-    out.append(f'<path d="M{L[0]} {ey} Q{ex} {ey-hh} {R[0]} {ey}" fill="none" stroke="{C["paper"]}" stroke-width="{2.2*s:.1f}" stroke-linecap="round"/>')
-    out.append(f'<path d="M{L[0]} {ey} Q{ex} {ey+hh} {R[0]} {ey}" fill="none" stroke="{C["text"]}" stroke-width="{1.1*s:.1f}" opacity=".8"/>')
-    lashes = []
-    for k in range(26):
-        t = .06 + k * .88 / 25
-        px, py = _qpt(L, T, R, t)
-        tx, ty = 2 * ((1 - t) * (T[0] - L[0]) + t * (R[0] - T[0])), 2 * ((1 - t) * (T[1] - L[1]) + t * (R[1] - T[1]))
-        n = math.hypot(tx, ty)
-        nx, ny = ty / n, -tx / n
-        lean = (t - .5) * 1.6
-        ln = (3 + 9 * t * t + rng.uniform(-1, 2)) * s
-        bend = rng.uniform(.6, 1.2)
-        lashes.append(f'M{px:.1f} {py:.1f} q{(nx*.6)*ln:.1f} {ny*ln*.7:.1f} {(nx+lean*bend)*ln:.1f} {ny*ln*.55:.1f}')
-    low = []
-    for k in range(7):
-        t = .55 + k * .35 / 6
-        px, py = _qpt(L, B, R, t)
-        ln = (2 + rng.uniform(0, 2.5)) * s
-        low.append(f'M{px:.1f} {py:.1f} l{(t-.5)*ln*1.5:.1f} {ln:.1f}')
-    out.append(f'<path d="{" ".join(lashes)}" fill="none" stroke="#1a1414" stroke-width="{1.5*s:.2f}" stroke-linecap="round"/>')
-    out.append(f'<path d="{" ".join(lashes)}" fill="none" stroke="{C["muted"]}" stroke-width="{.75*s:.2f}" stroke-linecap="round"/>')
-    out.append(f'<path d="{" ".join(low)}" fill="none" stroke="{C["dim"]}" stroke-width="{.6*s:.2f}" stroke-linecap="round"/>')
-    # a tear of blood from the lower lid, slowly running down the cheek
-    tx0, ty0 = _qpt(L, B, R, .3)
-    trail = f"M{tx0:.1f} {ty0:.1f} q{-2*s:.1f} {18*s:.1f} {1*s:.1f} {34*s:.1f} t{-1*s:.1f} {30*s:.1f}"
-    ln = 70 * s
-    out.append(f'<path d="{trail}" fill="none" stroke="{C["red"]}" stroke-width="{2.4*s:.1f}" stroke-linecap="round" '
-               f'stroke-dasharray="{ln:.0f} {ln:.0f}" stroke-dashoffset="{ln*.55:.0f}">'
-               f'<animate attributeName="stroke-dashoffset" values="{ln*.55:.0f};0;0;{ln*.55:.0f}" keyTimes="0;.6;.9;1" dur="16s" repeatCount="indefinite"/>'
-               f'<animate attributeName="opacity" values="1;1;0;1" keyTimes="0;.85;.99;1" dur="16s" repeatCount="indefinite"/></path>')
-    eye_svg = "".join(out)
-    # an occasional twitch of the whole eye
-    eye_svg = (f'<g>{eye_svg}<animateTransform attributeName="transform" type="translate" '
-               f'values="0 0;0 0;{1.5*s:.1f} {-1*s:.1f};{-1.2*s:.1f} {1*s:.1f};{.8*s:.1f} 0;0 0;0 0" '
-               f'keyTimes="0;.61;.615;.62;.625;.63;1" dur="13s" repeatCount="indefinite"/></g>')
-    return defs, eye_svg
+    # blink twice in 9 s, the second one a double; values: open, shut, open ...
+    shut = -hh * .9
+    states = [hh, hh, shut, hh, hh, shut, hh, shut, hh, hh]
+    kt = "0;.30;.315;.33;.80;.812;.825;.837;.85;1"
+    anim = lambda fn: (f'<animate attributeName="d" values="{";".join(fn(u) for u in states)}" keyTimes="{kt}" '
+                       f'dur="9s" repeatCount="indefinite"/>')
+    look = "0 0;0 0;-34 0;-34 0;22 -4;22 -4;6 4;6 4;0 0"
+    look_kt = "0;.12;.15;.38;.41;.62;.65;.86;1"
+    content = (f'<g id="{uid}c" clip-path="url(#{uid}clip)" stroke-linecap="butt">{"".join(sclera)}'
+               f'<g><animateTransform attributeName="transform" type="translate" values="{look}" keyTimes="{look_kt}" '
+               f'calcMode="spline" keySplines="{";".join([".4 0 .2 1"] * 8)}" dur="12s" repeatCount="indefinite"/>'
+               f'{"".join(iris)}</g></g>')
+    defs = f'<clipPath id="{uid}clip"><path d="{lens(hh)}">{anim(lens)}</path></clipPath>'
+    # a band of rows that tears sideways for a moment, like a bad signal
+    band = (f'<clipPath id="{uid}band"><rect x="{ex-hw-40}" y="{ey-hh*.35:.0f}" width="{2*hw+80}" height="{gap*3}"/></clipPath>')
+    defs += band
+    tear = (f'<g clip-path="url(#{uid}band)" opacity="0"><use href="#{uid}c" xlink:href="#{uid}c">'
+            f'<animateTransform attributeName="transform" type="translate" values="0 0;18 0;-10 0;0 0" keyTimes="0;.33;.66;1" '
+            f'dur=".25s" begin="5s;{uid}t.end+6.75s" id="{uid}t"/></use>'
+            f'<animate attributeName="opacity" values="1;1" dur=".25s" begin="{uid}t.begin"/></g>')
+    out = [
+        f'<rect x="{ex-hw}" y="{ey-hh*.35:.0f}" width="{2*hw}" height="{gap*3}" fill="{C["ink"]}" opacity="0">'
+        f'<animate attributeName="opacity" values="1;1" dur=".25s" begin="{uid}t.begin"/></rect>',
+        content, tear,
+        # crease above the lid, then the lids themselves
+        f'<path d="M{ex-hw*.8:.1f} {ey-hh*.55:.1f} Q{ex} {ey-hh*1.75:.1f} {ex+hw*.85:.1f} {ey-hh*.45:.1f}" fill="none" '
+        f'stroke="{C["dim"]}" stroke-width="1.2" stroke-linecap="round"/>',
+        f'<path d="{lid(hh)}" fill="none" stroke="{C["paper"]}" stroke-width="2.4" stroke-linecap="round">{anim(lid)}</path>',
+        f'<path d="M{ex-hw} {ey} Q{ex} {ey+2*hh:.1f} {ex+hw} {ey}" fill="none" stroke="{C["dim"]}" stroke-width="1.2"/>',
+    ]
+    return defs, "".join(out)
 
 
 def footer_card(mobile=False):
     depth, layer = LAYERS[6]
     if mobile:
         W, H = 480, 420
-        defs, eye = kakugan(240, 130, 1.35)
+        defs, eye = wired_eye(240, 134, 160, 64)
         body = [
             wires(W, 10, ".4"), eye,
             text(W / 2, 282, "El Psy Kongroo.", "play", 32, C["paper"], "middle"),
@@ -1360,7 +1329,7 @@ def footer_card(mobile=False):
         ]
         return svg_doc(W, H, "\n".join(body), ("Bebas", "Plex", "Playfair"), defs, title="El Psy Kongroo. Close the world, open the next.")
     W, H = 1000, 370
-    defs, eye = kakugan(500, 132, 1.6)
+    defs, eye = wired_eye(500, 136, 170, 74)
     body = [
         wires(W, 10, ".4"), eye,
         text(W / 2, 270, "El Psy Kongroo.", "play", 28, C["paper"], "middle"),
@@ -1376,7 +1345,6 @@ def footer_card(mobile=False):
 # Contact: one small SVG per link, so each one can be clicked
 # --------------------------------------------------------------------------- #
 CONTACT = [
-    ("website", "WEB", "harshulkala.dpdns.org", "SEND D-MAIL"),
     ("linkedin", "LINKEDIN", "haru-l41n-pr0t0", "OPEN CHANNEL"),
     ("discord", "DISCORD", "lain_0x00.navi", "ADD ON DISCORD"),
 ]
@@ -1387,7 +1355,6 @@ def contact_button(label, value, verb):
     W, H = max(300, int(len(value) * 9.6 + 70)), 64
     body = [
         f'<rect x="1" y="1" width="{W-2}" height="{H-2}" rx="6" fill="{C["ink"]}" stroke="{C["line"]}" stroke-width="1.5"/>',
-        f'<rect x="1" y="1" width="5" height="{H-2}" fill="{C["red"]}"/>',
         text(20, 24, f"> {verb}", "plex", 10, C["muted"], ls=2),
         text(W - 14, 24, label, "bebas", 15, C["red_hi"], "end", ls=3),
         f'<text x="20" y="48" class="plex" font-size="16"><tspan fill="{C["red_hi"]}">$ </tspan>'
@@ -1586,57 +1553,6 @@ def system_m(st):
     return svg_doc(W, H, "\n".join(b), ("Bebas", "Plex"), duo, title)
 
 
-def project_m(i, r, tagline, summary, title):
-    W = MW
-    b = [text(20, 36, f"PINNED · {i:02d}", "bebas", 18, C["red_hi"], ls=4),
-         text(460, 35, f"WORLD LINE {world_line(r['name'])}", "plex", 11, C["nixie"], "end", ls=1.5)]
-    name_fs = 40 if len(r["name"]) <= 18 else 34
-    b.append(text(20, 80, r["name"], "bebas", name_fs, C["paper"], ls=1))
-    y = 110
-    for line in wrap(tagline, 40, 2):
-        b.append(text(20, y, line, "play", 18, C["text"]))
-        y += 24
-    y += 4
-    for line in (wrap(summary, 52, 4) if summary else []):
-        b.append(text(20, y, line, "plex", 13, C["muted"]))
-        y += 20
-    if r.get("topics"):
-        x, y = 20, y + 14
-        for t in r["topics"][:6]:
-            t = clean(t)
-            w = len(t) * 7.2 + 18
-            if x + w > 460:
-                x, y = 20, y + 32
-            b.append(f'<rect x="{x}" y="{y-16}" width="{w:.0f}" height="24" rx="2" fill="none" stroke="{C["line"]}"/>')
-            b.append(text(x + w / 2, y, t, "plex", 12, C["text"], "middle"))
-            x += w + 8
-        y += 16
-    y += 18
-    b.append(f'<line x1="20" y1="{y}" x2="460" y2="{y}" stroke="{C["line"]}"/>')
-    y += 28
-    b.append(text(20, y, "COMPOSITION", "plex", 11, C["muted"], ls=3))
-    b.append(text(460, y, (r.get("pushed") or "")[:10], "plex", 11, C["text"], "end", ls=1.5))
-    y += 12
-    langs = r.get("languages") or []
-    x = 20
-    for j, (name, frac) in enumerate(langs):
-        w = max(2, 440 * frac)
-        b.append(f'<rect x="{x:.1f}" y="{y}" width="{w:.1f}" height="8" fill="{RAMP[j % 5]}"/>')
-        x += w
-    if not langs:
-        b.append(f'<rect x="20" y="{y}" width="440" height="8" fill="{C["line"]}"/>')
-    y += 34
-    for j, (name, frac) in enumerate(langs[:4]):
-        lx, ly = 20 + (j % 2) * 220, y + (j // 2) * 24
-        b.append(f'<rect x="{lx}" y="{ly-10}" width="10" height="10" fill="{RAMP[j % 5]}"/>')
-        b.append(text(lx + 18, ly, f"{clean(name)} {frac*100:.1f}%", "plex", 13, C["text"]))
-    y += 24 * ((min(len(langs), 4) + 1) // 2) + 10
-    b.append(text(20, y, f"STARS {r.get('stars',0)}  ·  FORKS {r.get('forks',0)}", "plex", 12, C["text"], ls=1.5))
-    b.append(text(460, y, "OPEN →", "plex", 12, C["red_hi"], "end", ls=2))
-    H = y + 24
-    return svg_doc(W, H, "\n".join(b), ("Bebas", "Plex", "Playfair"), title=title)
-
-
 def abyss_mobile(rows, here, defs, mapb, tops, rank, cleared, cur, contrib, title):
     W = MW
     # the map spans x 30..500 of the desktop frame; shift it into the phone frame
@@ -1682,11 +1598,11 @@ def abyss_mobile(rows, here, defs, mapb, tops, rank, cleared, cur, contrib, titl
 # --------------------------------------------------------------------------- #
 # README pinned block
 # --------------------------------------------------------------------------- #
-def picture(path, alt):
+def picture(path, alt, width="100%"):
     """Phone card by default; wide screens opt into the desktop card. Viewers that ignore
     <source> (the GitHub app) then get the readable phone card, not a shrunken desktop one."""
     return (f'<picture><source media="(min-width: 701px)" srcset="assets/{path}">'
-            f'<img src="assets/m/{path}" width="100%" alt="{alt}"></picture>')
+            f'<img src="assets/m/{path}" width="{width}" alt="{alt}"></picture>')
 
 
 def update_readme_pinned(pinned):
@@ -1698,9 +1614,9 @@ def update_readme_pinned(pinned):
         print("  pinned markers missing in README.md")
         return
     if pinned:
-        parts = [f'<a href="{r["url"]}">{picture(f"pinned/{r["name"]}.svg", f"{esc(r["name"])} repository card")}</a>'
+        parts = [f'<a href="{r["url"]}">{picture(f"pinned/{r["name"]}.svg", f"{esc(r["name"])} repository card", "49%")}</a>'
                  for r in pinned]
-        block = "\n" + "\n".join(parts) + "\n"
+        block = "\n" + "\n".join(" ".join(parts[k:k + 2]) for k in range(0, len(parts), 2)) + "\n"   # two tiles a row
     else:
         block = "\n<sub>No pinned repositories right now.</sub>\n"
     new = re.sub(re.escape(start) + ".*?" + re.escape(end), lambda _: start + block + end, src, flags=re.S)
@@ -1823,11 +1739,12 @@ def main():
         keep = set()
         for i, r in enumerate(pinned, 1):
             ov = overrides.get(r["name"], {}) or {}
+            r["cover"] = pinned_cover(r)
             write(PINNED_DIR / f"{r['name']}.svg", project_card(i, r, ov))
             write(ASSETS / "m" / "pinned" / f"{r['name']}.svg", project_card(i, r, ov, mobile=True))
-            keep.add(f"{r['name']}.svg")
-        for d in (PINNED_DIR, ASSETS / "m" / "pinned"):
-            for f in (d.glob("*.svg") if d.exists() else []):
+            keep |= {f"{r['name']}.svg", f"{r['name']}.jpg"}
+        for d in (PINNED_DIR, ASSETS / "m" / "pinned", PINNED_DIR / "covers"):
+            for f in (d.glob("*.[sj][vp]g") if d.exists() else []):
                 if f.name not in keep:
                     f.unlink()
                     print(f"  removed stale {f.relative_to(ROOT)}")

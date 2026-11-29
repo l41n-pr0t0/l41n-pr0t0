@@ -34,6 +34,9 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Install Pillow (crops repo screenshots for the pinned tiles)
+        run: pip install pillow
+
       - name: Render cards and pinned repositories
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
