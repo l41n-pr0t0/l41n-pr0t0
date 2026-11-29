@@ -9,204 +9,204 @@
 <defs><filter id="grain" x="0" y="0" width="100%" height="100%">
 <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/>
 <feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .55 0"/></filter><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-<line x1="0" y1="0" x2="0" y2="6" stroke="#f4f2ed" stroke-width=".7" opacity=".2"/></pattern>
-<pattern id="tone" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="2.5" cy="2.5" r="1" fill="#f4f2ed" opacity=".35"/></pattern>
-<linearGradient id="pit" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#262626"/>
-<stop offset=".45" stop-color="#0b0b0b"/><stop offset=".85" stop-color="#1a0508"/><stop offset="1" stop-color="#5c0a14"/></linearGradient>
-<radialGradient id="core" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#f0384b"/><stop offset="1" stop-color="#c8102e" stop-opacity="0"/></radialGradient></defs>
-<rect x=".5" y=".5" width="999" height="799" rx="8" fill="#0b0b0b" stroke="#363636"/>
+<line x1="0" y1="0" x2="0" y2="6" stroke="#f2ebff" stroke-width=".7" opacity=".2"/></pattern>
+<pattern id="tone" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="2.5" cy="2.5" r="1" fill="#f2ebff" opacity=".35"/></pattern>
+<linearGradient id="pit" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#241f3a"/>
+<stop offset=".45" stop-color="#141426"/><stop offset=".85" stop-color="#1a0508"/><stop offset="1" stop-color="#3b2a6e"/></linearGradient>
+<radialGradient id="core" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#c4b2fd"/><stop offset="1" stop-color="#a78bfa" stop-opacity="0"/></radialGradient></defs>
+<rect x=".5" y=".5" width="999" height="799" rx="8" fill="#141426" stroke="#3a3458"/>
 <polygon points="110,96 122,120 117,140 140,166 131,190 150,214 145,236 176,256 183,300 178,340 187,376 141,392 128,420 120,466 104,480 100,510 113,536 150,552 161,580 190,606 218,630 252,656 279,656 308,630 339,606 374,580 383,552 422,536 430,510 427,480 410,466 405,420 390,392 346,376 354,340 343,300 350,256 389,236 384,214 395,190 389,166 418,140 410,120 425,96" fill="url(#pit)"/>
-<polygon points="30,656 30,96 110,96 122,120 117,140 140,166 131,190 150,214 145,236 176,256 183,300 178,340 187,376 141,392 128,420 120,466 104,480 100,510 113,536 150,552 161,580 190,606 218,630 252,656" fill="#1c1c1c"/>
+<polygon points="30,656 30,96 110,96 122,120 117,140 140,166 131,190 150,214 145,236 176,256 183,300 178,340 187,376 141,392 128,420 120,466 104,480 100,510 113,536 150,552 161,580 190,606 218,630 252,656" fill="#1e1a34"/>
 <polygon points="30,656 30,96 110,96 122,120 117,140 140,166 131,190 150,214 145,236 176,256 183,300 178,340 187,376 141,392 128,420 120,466 104,480 100,510 113,536 150,552 161,580 190,606 218,630 252,656" fill="url(#hatch)"/>
-<polygon points="500,656 500,96 425,96 410,120 418,140 389,166 395,190 384,214 389,236 350,256 343,300 354,340 346,376 390,392 405,420 410,466 427,480 430,510 422,536 383,552 374,580 339,606 308,630 279,656" fill="#1c1c1c"/>
+<polygon points="500,656 500,96 425,96 410,120 418,140 389,166 395,190 384,214 389,236 350,256 343,300 354,340 346,376 390,392 405,420 410,466 427,480 430,510 422,536 383,552 374,580 339,606 308,630 279,656" fill="#1e1a34"/>
 <polygon points="500,656 500,96 425,96 410,120 418,140 389,166 395,190 384,214 389,236 350,256 343,300 354,340 346,376 390,392 405,420 410,466 427,480 430,510 422,536 383,552 374,580 339,606 308,630 279,656" fill="url(#hatch)"/>
-<polyline points="110,96 122,120 117,140 140,166 131,190 150,214 145,236 176,256 183,300 178,340 187,376 141,392 128,420 120,466 104,480 100,510 113,536 150,552 161,580 190,606 218,630 252,656" fill="none" stroke="#f4f2ed" stroke-width="1.4" stroke-linejoin="round"/>
-<polyline points="425,96 410,120 418,140 389,166 395,190 384,214 389,236 350,256 343,300 354,340 346,376 390,392 405,420 410,466 427,480 430,510 422,536 383,552 374,580 339,606 308,630 279,656" fill="none" stroke="#f4f2ed" stroke-width="1.4" stroke-linejoin="round"/>
-<line x1="30" y1="96" x2="110" y2="96" stroke="#f4f2ed" stroke-width="1.4"/>
-<line x1="425" y1="96" x2="500" y2="96" stroke="#f4f2ed" stroke-width="1.4"/>
-<rect x="36" y="82" width="11" height="14" fill="#0b0b0b" stroke="#f4f2ed" stroke-width=".9"/>
-<rect x="48" y="74" width="11" height="22" fill="#0b0b0b" stroke="#f4f2ed" stroke-width=".9"/>
-<rect x="62" y="85" width="11" height="11" fill="#0b0b0b" stroke="#f4f2ed" stroke-width=".9"/>
-<rect x="74" y="66" width="11" height="30" fill="#0b0b0b" stroke="#f4f2ed" stroke-width=".9"/>
-<rect x="88" y="79" width="11" height="17" fill="#0b0b0b" stroke="#f4f2ed" stroke-width=".9"/>
-<rect x="98" y="87" width="11" height="9" fill="#0b0b0b" stroke="#f4f2ed" stroke-width=".9"/>
-<rect x="430" y="84" width="11" height="12" fill="#0b0b0b" stroke="#f4f2ed" stroke-width=".9"/>
-<rect x="442" y="70" width="11" height="26" fill="#0b0b0b" stroke="#f4f2ed" stroke-width=".9"/>
-<rect x="456" y="80" width="11" height="16" fill="#0b0b0b" stroke="#f4f2ed" stroke-width=".9"/>
-<rect x="470" y="62" width="11" height="34" fill="#0b0b0b" stroke="#f4f2ed" stroke-width=".9"/>
-<rect x="484" y="83" width="11" height="13" fill="#0b0b0b" stroke="#f4f2ed" stroke-width=".9"/>
-<path d="M74 66 l5.5 -12 l5.5 12" fill="#0b0b0b" stroke="#f4f2ed" stroke-width=".9"/>
-<path d="M470 62 l5.5 -10 l5.5 10" fill="#0b0b0b" stroke="#f4f2ed" stroke-width=".9"/>
-<text x="265" y="58" class="bebas" font-size="18" fill="#f4f2ed" text-anchor="middle" letter-spacing="6" >ORTH</text>
-<text x="265" y="76" class="plex" font-size="8.5" fill="#aaa8a3" text-anchor="middle" letter-spacing="2" >THE TOWN ON THE RIM</text>
-<line x1="200" y1="96" x2="200" y2="150" stroke="#aaa8a3" stroke-width=".8"/>
-<rect x="196" y="120" width="8" height="7" fill="#f4f2ed"><animate attributeName="y" values="104;142;104" dur="10s" repeatCount="indefinite"/></rect>
-<path d="M122 130h24" stroke="#f4f2ed" stroke-width="1"/>
-<path d="M118 152h22" stroke="#f4f2ed" stroke-width="1"/>
-<path d="M140 196 l5 -14 l5 14z" fill="#0b0b0b" stroke="#f4f2ed" stroke-width=".8"/>
-<path d="M150 196 l5 -14 l5 14z" fill="#0b0b0b" stroke="#f4f2ed" stroke-width=".8"/>
-<path d="M160 196 l5 -14 l5 14z" fill="#0b0b0b" stroke="#f4f2ed" stroke-width=".8"/>
-<path d="M170 196 l5 -14 l5 14z" fill="#0b0b0b" stroke="#f4f2ed" stroke-width=".8"/>
-<path d="M180 196 l5 -14 l5 14z" fill="#0b0b0b" stroke="#f4f2ed" stroke-width=".8"/>
-<path d="M148 216 L262 206 L268 213 L148 224z" fill="#1c1c1c" stroke="#f4f2ed" stroke-width="1"/>
-<path d="M160 222 l5 16 l5 -16z" fill="#0b0b0b" stroke="#f4f2ed" stroke-width=".8"/>
-<path d="M173 222 l5 16 l5 -16z" fill="#0b0b0b" stroke="#f4f2ed" stroke-width=".8"/>
-<path d="M186 222 l5 16 l5 -16z" fill="#0b0b0b" stroke="#f4f2ed" stroke-width=".8"/>
-<path d="M199 222 l5 16 l5 -16z" fill="#0b0b0b" stroke="#f4f2ed" stroke-width=".8"/>
-<path d="M212 222 l5 16 l5 -16z" fill="#0b0b0b" stroke="#f4f2ed" stroke-width=".8"/>
-<path d="M225 222 l5 16 l5 -16z" fill="#0b0b0b" stroke="#f4f2ed" stroke-width=".8"/>
-<path d="M238 222 l5 16 l5 -16z" fill="#0b0b0b" stroke="#f4f2ed" stroke-width=".8"/>
-<path d="M251 222 l5 16 l5 -16z" fill="#0b0b0b" stroke="#f4f2ed" stroke-width=".8"/>
-<ellipse cx="186" cy="282" rx="4" ry="6" fill="#0b0b0b" stroke="#f4f2ed" stroke-width=".8"/>
-<ellipse cx="346" cy="294" rx="4" ry="6" fill="#0b0b0b" stroke="#f4f2ed" stroke-width=".8"/>
-<ellipse cx="190" cy="318" rx="4" ry="6" fill="#0b0b0b" stroke="#f4f2ed" stroke-width=".8"/>
-<ellipse cx="342" cy="330" rx="4" ry="6" fill="#0b0b0b" stroke="#f4f2ed" stroke-width=".8"/>
-<ellipse cx="184" cy="350" rx="4" ry="6" fill="#0b0b0b" stroke="#f4f2ed" stroke-width=".8"/>
-<ellipse cx="348" cy="362" rx="4" ry="6" fill="#0b0b0b" stroke="#f4f2ed" stroke-width=".8"/>
-<polyline points="190,262 214,280 192,300 216,320 194,340 218,362" fill="none" stroke="#aaa8a3" stroke-width=".8" stroke-dasharray="2 2"/>
-<path d="M172 398 Q196 424.4 220 398Z" fill="#0b0b0b" stroke="#f4f2ed" stroke-width="1.1"/>
-<ellipse cx="196" cy="398" rx="24" ry="3.5" fill="#1c1c1c" stroke="#f4f2ed" stroke-width="1.1"/>
-<path d="M196 411.2 V436 M189 436 H203" stroke="#f4f2ed" stroke-width="1.1"/>
-<path d="M172 398 q-3 12 -2 34" fill="none" stroke="#f4f2ed" stroke-width=".9" stroke-dasharray="3 3" opacity=".8"><animate attributeName="stroke-dashoffset" values="0;-12" dur="1.2s" repeatCount="indefinite"/></path>
-<path d="M220 398 q3 12 2 34" fill="none" stroke="#f4f2ed" stroke-width=".9" stroke-dasharray="3 3" opacity=".8"><animate attributeName="stroke-dashoffset" values="0;-12" dur="1.2s" repeatCount="indefinite"/></path>
-<path d="M290 392 Q318 422.8 346 392Z" fill="#0b0b0b" stroke="#f4f2ed" stroke-width="1.1"/>
-<ellipse cx="318" cy="392" rx="28" ry="3.5" fill="#1c1c1c" stroke="#f4f2ed" stroke-width="1.1"/>
-<path d="M318 407.4 V434 M311 434 H325" stroke="#f4f2ed" stroke-width="1.1"/>
-<path d="M290 392 q-3 12 -2 34" fill="none" stroke="#f4f2ed" stroke-width=".9" stroke-dasharray="3 3" opacity=".8"><animate attributeName="stroke-dashoffset" values="0;-12" dur="1.2s" repeatCount="indefinite"/></path>
-<path d="M346 392 q3 12 2 34" fill="none" stroke="#f4f2ed" stroke-width=".9" stroke-dasharray="3 3" opacity=".8"><animate attributeName="stroke-dashoffset" values="0;-12" dur="1.2s" repeatCount="indefinite"/></path>
-<path d="M238 426 Q258 448.0 278 426Z" fill="#0b0b0b" stroke="#f4f2ed" stroke-width="1.1"/>
-<ellipse cx="258" cy="426" rx="20" ry="3.5" fill="#1c1c1c" stroke="#f4f2ed" stroke-width="1.1"/>
-<path d="M258 437.0 V460 M251 460 H265" stroke="#f4f2ed" stroke-width="1.1"/>
-<path d="M238 426 q-3 12 -2 34" fill="none" stroke="#f4f2ed" stroke-width=".9" stroke-dasharray="3 3" opacity=".8"><animate attributeName="stroke-dashoffset" values="0;-12" dur="1.2s" repeatCount="indefinite"/></path>
-<path d="M278 426 q3 12 2 34" fill="none" stroke="#f4f2ed" stroke-width=".9" stroke-dasharray="3 3" opacity=".8"><animate attributeName="stroke-dashoffset" values="0;-12" dur="1.2s" repeatCount="indefinite"/></path>
+<polyline points="110,96 122,120 117,140 140,166 131,190 150,214 145,236 176,256 183,300 178,340 187,376 141,392 128,420 120,466 104,480 100,510 113,536 150,552 161,580 190,606 218,630 252,656" fill="none" stroke="#f2ebff" stroke-width="1.4" stroke-linejoin="round"/>
+<polyline points="425,96 410,120 418,140 389,166 395,190 384,214 389,236 350,256 343,300 354,340 346,376 390,392 405,420 410,466 427,480 430,510 422,536 383,552 374,580 339,606 308,630 279,656" fill="none" stroke="#f2ebff" stroke-width="1.4" stroke-linejoin="round"/>
+<line x1="30" y1="96" x2="110" y2="96" stroke="#f2ebff" stroke-width="1.4"/>
+<line x1="425" y1="96" x2="500" y2="96" stroke="#f2ebff" stroke-width="1.4"/>
+<rect x="36" y="82" width="11" height="14" fill="#141426" stroke="#f2ebff" stroke-width=".9"/>
+<rect x="48" y="74" width="11" height="22" fill="#141426" stroke="#f2ebff" stroke-width=".9"/>
+<rect x="62" y="85" width="11" height="11" fill="#141426" stroke="#f2ebff" stroke-width=".9"/>
+<rect x="74" y="66" width="11" height="30" fill="#141426" stroke="#f2ebff" stroke-width=".9"/>
+<rect x="88" y="79" width="11" height="17" fill="#141426" stroke="#f2ebff" stroke-width=".9"/>
+<rect x="98" y="87" width="11" height="9" fill="#141426" stroke="#f2ebff" stroke-width=".9"/>
+<rect x="430" y="84" width="11" height="12" fill="#141426" stroke="#f2ebff" stroke-width=".9"/>
+<rect x="442" y="70" width="11" height="26" fill="#141426" stroke="#f2ebff" stroke-width=".9"/>
+<rect x="456" y="80" width="11" height="16" fill="#141426" stroke="#f2ebff" stroke-width=".9"/>
+<rect x="470" y="62" width="11" height="34" fill="#141426" stroke="#f2ebff" stroke-width=".9"/>
+<rect x="484" y="83" width="11" height="13" fill="#141426" stroke="#f2ebff" stroke-width=".9"/>
+<path d="M74 66 l5.5 -12 l5.5 12" fill="#141426" stroke="#f2ebff" stroke-width=".9"/>
+<path d="M470 62 l5.5 -10 l5.5 10" fill="#141426" stroke="#f2ebff" stroke-width=".9"/>
+<text x="265" y="58" class="bebas" font-size="18" fill="#f2ebff" text-anchor="middle" letter-spacing="6" >ORTH</text>
+<text x="265" y="76" class="plex" font-size="8.5" fill="#aa96c8" text-anchor="middle" letter-spacing="2" >THE TOWN ON THE RIM</text>
+<line x1="200" y1="96" x2="200" y2="150" stroke="#aa96c8" stroke-width=".8"/>
+<rect x="196" y="120" width="8" height="7" fill="#f2ebff"><animate attributeName="y" values="104;142;104" dur="10s" repeatCount="indefinite"/></rect>
+<path d="M122 130h24" stroke="#f2ebff" stroke-width="1"/>
+<path d="M118 152h22" stroke="#f2ebff" stroke-width="1"/>
+<path d="M140 196 l5 -14 l5 14z" fill="#141426" stroke="#f2ebff" stroke-width=".8"/>
+<path d="M150 196 l5 -14 l5 14z" fill="#141426" stroke="#f2ebff" stroke-width=".8"/>
+<path d="M160 196 l5 -14 l5 14z" fill="#141426" stroke="#f2ebff" stroke-width=".8"/>
+<path d="M170 196 l5 -14 l5 14z" fill="#141426" stroke="#f2ebff" stroke-width=".8"/>
+<path d="M180 196 l5 -14 l5 14z" fill="#141426" stroke="#f2ebff" stroke-width=".8"/>
+<path d="M148 216 L262 206 L268 213 L148 224z" fill="#1e1a34" stroke="#f2ebff" stroke-width="1"/>
+<path d="M160 222 l5 16 l5 -16z" fill="#141426" stroke="#f2ebff" stroke-width=".8"/>
+<path d="M173 222 l5 16 l5 -16z" fill="#141426" stroke="#f2ebff" stroke-width=".8"/>
+<path d="M186 222 l5 16 l5 -16z" fill="#141426" stroke="#f2ebff" stroke-width=".8"/>
+<path d="M199 222 l5 16 l5 -16z" fill="#141426" stroke="#f2ebff" stroke-width=".8"/>
+<path d="M212 222 l5 16 l5 -16z" fill="#141426" stroke="#f2ebff" stroke-width=".8"/>
+<path d="M225 222 l5 16 l5 -16z" fill="#141426" stroke="#f2ebff" stroke-width=".8"/>
+<path d="M238 222 l5 16 l5 -16z" fill="#141426" stroke="#f2ebff" stroke-width=".8"/>
+<path d="M251 222 l5 16 l5 -16z" fill="#141426" stroke="#f2ebff" stroke-width=".8"/>
+<ellipse cx="186" cy="282" rx="4" ry="6" fill="#141426" stroke="#f2ebff" stroke-width=".8"/>
+<ellipse cx="346" cy="294" rx="4" ry="6" fill="#141426" stroke="#f2ebff" stroke-width=".8"/>
+<ellipse cx="190" cy="318" rx="4" ry="6" fill="#141426" stroke="#f2ebff" stroke-width=".8"/>
+<ellipse cx="342" cy="330" rx="4" ry="6" fill="#141426" stroke="#f2ebff" stroke-width=".8"/>
+<ellipse cx="184" cy="350" rx="4" ry="6" fill="#141426" stroke="#f2ebff" stroke-width=".8"/>
+<ellipse cx="348" cy="362" rx="4" ry="6" fill="#141426" stroke="#f2ebff" stroke-width=".8"/>
+<polyline points="190,262 214,280 192,300 216,320 194,340 218,362" fill="none" stroke="#aa96c8" stroke-width=".8" stroke-dasharray="2 2"/>
+<path d="M172 398 Q196 424.4 220 398Z" fill="#141426" stroke="#f2ebff" stroke-width="1.1"/>
+<ellipse cx="196" cy="398" rx="24" ry="3.5" fill="#1e1a34" stroke="#f2ebff" stroke-width="1.1"/>
+<path d="M196 411.2 V436 M189 436 H203" stroke="#f2ebff" stroke-width="1.1"/>
+<path d="M172 398 q-3 12 -2 34" fill="none" stroke="#f2ebff" stroke-width=".9" stroke-dasharray="3 3" opacity=".8"><animate attributeName="stroke-dashoffset" values="0;-12" dur="1.2s" repeatCount="indefinite"/></path>
+<path d="M220 398 q3 12 2 34" fill="none" stroke="#f2ebff" stroke-width=".9" stroke-dasharray="3 3" opacity=".8"><animate attributeName="stroke-dashoffset" values="0;-12" dur="1.2s" repeatCount="indefinite"/></path>
+<path d="M290 392 Q318 422.8 346 392Z" fill="#141426" stroke="#f2ebff" stroke-width="1.1"/>
+<ellipse cx="318" cy="392" rx="28" ry="3.5" fill="#1e1a34" stroke="#f2ebff" stroke-width="1.1"/>
+<path d="M318 407.4 V434 M311 434 H325" stroke="#f2ebff" stroke-width="1.1"/>
+<path d="M290 392 q-3 12 -2 34" fill="none" stroke="#f2ebff" stroke-width=".9" stroke-dasharray="3 3" opacity=".8"><animate attributeName="stroke-dashoffset" values="0;-12" dur="1.2s" repeatCount="indefinite"/></path>
+<path d="M346 392 q3 12 2 34" fill="none" stroke="#f2ebff" stroke-width=".9" stroke-dasharray="3 3" opacity=".8"><animate attributeName="stroke-dashoffset" values="0;-12" dur="1.2s" repeatCount="indefinite"/></path>
+<path d="M238 426 Q258 448.0 278 426Z" fill="#141426" stroke="#f2ebff" stroke-width="1.1"/>
+<ellipse cx="258" cy="426" rx="20" ry="3.5" fill="#1e1a34" stroke="#f2ebff" stroke-width="1.1"/>
+<path d="M258 437.0 V460 M251 460 H265" stroke="#f2ebff" stroke-width="1.1"/>
+<path d="M238 426 q-3 12 -2 34" fill="none" stroke="#f2ebff" stroke-width=".9" stroke-dasharray="3 3" opacity=".8"><animate attributeName="stroke-dashoffset" values="0;-12" dur="1.2s" repeatCount="indefinite"/></path>
+<path d="M278 426 q3 12 2 34" fill="none" stroke="#f2ebff" stroke-width=".9" stroke-dasharray="3 3" opacity=".8"><animate attributeName="stroke-dashoffset" values="0;-12" dur="1.2s" repeatCount="indefinite"/></path>
 <rect x="100" y="490" width="330" height="46" fill="url(#tone)" opacity=".5"/>
-<path d="M100 490 q 10 -4 20 0 q 10 4 20 0 q 10 -4 20 0 q 10 4 20 0 q 10 -4 20 0 q 10 4 20 0 q 10 -4 20 0 q 10 4 20 0 q 10 -4 20 0 q 10 4 20 0 q 10 -4 20 0 q 10 4 20 0 q 10 -4 20 0 q 10 4 20 0 q 10 -4 20 0 q 10 4 20 0 q 10 -4 20 0" fill="none" stroke="#f4f2ed" stroke-width="1.1" opacity="0.90"><animateTransform attributeName="transform" type="translate" values="0 0;-6 0;0 0" dur="5s" repeatCount="indefinite"/></path>
-<path d="M100 502 q 10 -4 20 0 q 10 4 20 0 q 10 -4 20 0 q 10 4 20 0 q 10 -4 20 0 q 10 4 20 0 q 10 -4 20 0 q 10 4 20 0 q 10 -4 20 0 q 10 4 20 0 q 10 -4 20 0 q 10 4 20 0 q 10 -4 20 0 q 10 4 20 0 q 10 -4 20 0 q 10 4 20 0 q 10 -4 20 0" fill="none" stroke="#f4f2ed" stroke-width="0.9" opacity="0.72"><animateTransform attributeName="transform" type="translate" values="0 0;6 0;0 0" dur="6s" repeatCount="indefinite"/></path>
-<path d="M100 514 q 10 -4 20 0 q 10 4 20 0 q 10 -4 20 0 q 10 4 20 0 q 10 -4 20 0 q 10 4 20 0 q 10 -4 20 0 q 10 4 20 0 q 10 -4 20 0 q 10 4 20 0 q 10 -4 20 0 q 10 4 20 0 q 10 -4 20 0 q 10 4 20 0 q 10 -4 20 0 q 10 4 20 0 q 10 -4 20 0" fill="none" stroke="#f4f2ed" stroke-width="0.7" opacity="0.54"><animateTransform attributeName="transform" type="translate" values="0 0;-6 0;0 0" dur="7s" repeatCount="indefinite"/></path>
-<path d="M100 526 q 10 -4 20 0 q 10 4 20 0 q 10 -4 20 0 q 10 4 20 0 q 10 -4 20 0 q 10 4 20 0 q 10 -4 20 0 q 10 4 20 0 q 10 -4 20 0 q 10 4 20 0 q 10 -4 20 0 q 10 4 20 0 q 10 -4 20 0 q 10 4 20 0 q 10 -4 20 0 q 10 4 20 0 q 10 -4 20 0" fill="none" stroke="#f4f2ed" stroke-width="0.5" opacity="0.36"><animateTransform attributeName="transform" type="translate" values="0 0;6 0;0 0" dur="8s" repeatCount="indefinite"/></path>
-<path d="M170 600 V580 l4 -6 l4 5 l4 -3 V600z" fill="#1c1c1c" stroke="#f4f2ed" stroke-width=".8"/>
-<path d="M184 600 V560 l4 0 l4 5 l4 -3 V600z" fill="#1c1c1c" stroke="#f4f2ed" stroke-width=".8"/>
-<path d="M200 600 V588 l4 -6 l4 5 l4 -3 V600z" fill="#1c1c1c" stroke="#f4f2ed" stroke-width=".8"/>
-<path d="M214 600 V554 l4 -6 l4 5 l4 -3 V600z" fill="#1c1c1c" stroke="#f4f2ed" stroke-width=".8"/>
-<path d="M232 600 V570 l4 0 l4 5 l4 -3 V600z" fill="#1c1c1c" stroke="#f4f2ed" stroke-width=".8"/>
-<path d="M300 600 V560 l4 -6 l4 5 l4 -3 V600z" fill="#1c1c1c" stroke="#f4f2ed" stroke-width=".8"/>
-<path d="M316 600 V578 l4 0 l4 5 l4 -3 V600z" fill="#1c1c1c" stroke="#f4f2ed" stroke-width=".8"/>
-<path d="M330 600 V570 l4 -6 l4 5 l4 -3 V600z" fill="#1c1c1c" stroke="#f4f2ed" stroke-width=".8"/>
-<path d="M346 600 V584 l4 0 l4 5 l4 -3 V600z" fill="#1c1c1c" stroke="#f4f2ed" stroke-width=".8"/>
-<path d="M248 600 a17 17 0 0 1 34 0z" fill="#1c1c1c" stroke="#f4f2ed" stroke-width=".8"/>
-<g><path d="M265 632 a3 3 0 0 1 6 0 a6 6 0 0 1 -12 0 a9 9 0 0 1 18 0 a12 12 0 0 1 -24 0 a15 15 0 0 1 30 0 a18 18 0 0 1 -36 0" fill="none" stroke="#f0384b" stroke-width="1.3"/><animateTransform attributeName="transform" type="rotate" values="0 265 632;-360 265 632" dur="14s" repeatCount="indefinite"/></g>
+<path d="M100 490 q 10 -4 20 0 q 10 4 20 0 q 10 -4 20 0 q 10 4 20 0 q 10 -4 20 0 q 10 4 20 0 q 10 -4 20 0 q 10 4 20 0 q 10 -4 20 0 q 10 4 20 0 q 10 -4 20 0 q 10 4 20 0 q 10 -4 20 0 q 10 4 20 0 q 10 -4 20 0 q 10 4 20 0 q 10 -4 20 0" fill="none" stroke="#f2ebff" stroke-width="1.1" opacity="0.90"><animateTransform attributeName="transform" type="translate" values="0 0;-6 0;0 0" dur="5s" repeatCount="indefinite"/></path>
+<path d="M100 502 q 10 -4 20 0 q 10 4 20 0 q 10 -4 20 0 q 10 4 20 0 q 10 -4 20 0 q 10 4 20 0 q 10 -4 20 0 q 10 4 20 0 q 10 -4 20 0 q 10 4 20 0 q 10 -4 20 0 q 10 4 20 0 q 10 -4 20 0 q 10 4 20 0 q 10 -4 20 0 q 10 4 20 0 q 10 -4 20 0" fill="none" stroke="#f2ebff" stroke-width="0.9" opacity="0.72"><animateTransform attributeName="transform" type="translate" values="0 0;6 0;0 0" dur="6s" repeatCount="indefinite"/></path>
+<path d="M100 514 q 10 -4 20 0 q 10 4 20 0 q 10 -4 20 0 q 10 4 20 0 q 10 -4 20 0 q 10 4 20 0 q 10 -4 20 0 q 10 4 20 0 q 10 -4 20 0 q 10 4 20 0 q 10 -4 20 0 q 10 4 20 0 q 10 -4 20 0 q 10 4 20 0 q 10 -4 20 0 q 10 4 20 0 q 10 -4 20 0" fill="none" stroke="#f2ebff" stroke-width="0.7" opacity="0.54"><animateTransform attributeName="transform" type="translate" values="0 0;-6 0;0 0" dur="7s" repeatCount="indefinite"/></path>
+<path d="M100 526 q 10 -4 20 0 q 10 4 20 0 q 10 -4 20 0 q 10 4 20 0 q 10 -4 20 0 q 10 4 20 0 q 10 -4 20 0 q 10 4 20 0 q 10 -4 20 0 q 10 4 20 0 q 10 -4 20 0 q 10 4 20 0 q 10 -4 20 0 q 10 4 20 0 q 10 -4 20 0 q 10 4 20 0 q 10 -4 20 0" fill="none" stroke="#f2ebff" stroke-width="0.5" opacity="0.36"><animateTransform attributeName="transform" type="translate" values="0 0;6 0;0 0" dur="8s" repeatCount="indefinite"/></path>
+<path d="M170 600 V580 l4 -6 l4 5 l4 -3 V600z" fill="#1e1a34" stroke="#f2ebff" stroke-width=".8"/>
+<path d="M184 600 V560 l4 0 l4 5 l4 -3 V600z" fill="#1e1a34" stroke="#f2ebff" stroke-width=".8"/>
+<path d="M200 600 V588 l4 -6 l4 5 l4 -3 V600z" fill="#1e1a34" stroke="#f2ebff" stroke-width=".8"/>
+<path d="M214 600 V554 l4 -6 l4 5 l4 -3 V600z" fill="#1e1a34" stroke="#f2ebff" stroke-width=".8"/>
+<path d="M232 600 V570 l4 0 l4 5 l4 -3 V600z" fill="#1e1a34" stroke="#f2ebff" stroke-width=".8"/>
+<path d="M300 600 V560 l4 -6 l4 5 l4 -3 V600z" fill="#1e1a34" stroke="#f2ebff" stroke-width=".8"/>
+<path d="M316 600 V578 l4 0 l4 5 l4 -3 V600z" fill="#1e1a34" stroke="#f2ebff" stroke-width=".8"/>
+<path d="M330 600 V570 l4 -6 l4 5 l4 -3 V600z" fill="#1e1a34" stroke="#f2ebff" stroke-width=".8"/>
+<path d="M346 600 V584 l4 0 l4 5 l4 -3 V600z" fill="#1e1a34" stroke="#f2ebff" stroke-width=".8"/>
+<path d="M248 600 a17 17 0 0 1 34 0z" fill="#1e1a34" stroke="#f2ebff" stroke-width=".8"/>
+<g><path d="M265 632 a3 3 0 0 1 6 0 a6 6 0 0 1 -12 0 a9 9 0 0 1 18 0 a12 12 0 0 1 -24 0 a15 15 0 0 1 30 0 a18 18 0 0 1 -36 0" fill="none" stroke="#c4b2fd" stroke-width="1.3"/><animateTransform attributeName="transform" type="rotate" values="0 265 632;-360 265 632" dur="14s" repeatCount="indefinite"/></g>
 <circle cx="265" cy="652" r="8" fill="url(#core)"><animate attributeName="r" values="6;10;6" dur="3s" repeatCount="indefinite"/></circle>
-<text x="265" y="680" class="plex" font-size="8.5" fill="#aaa8a3" text-anchor="middle" letter-spacing="2" >THE NETHERWORLD&#x27;S BOTTOM  ·  DEPTH UNKNOWN</text>
-<text x="38" y="112" class="bebas" font-size="14" fill="#f0384b" text-anchor="start" letter-spacing="1" >L1</text>
-<line x1="30" y1="166" x2="500" y2="166" stroke="#c8102e" stroke-width=".8" stroke-dasharray="5 4" opacity=".75"/>
-<text x="38" y="182" class="bebas" font-size="14" fill="#f0384b" text-anchor="start" letter-spacing="1" >L2</text>
-<line x1="30" y1="256" x2="500" y2="256" stroke="#c8102e" stroke-width=".8" stroke-dasharray="5 4" opacity=".75"/>
-<text x="38" y="272" class="bebas" font-size="14" fill="#f0384b" text-anchor="start" letter-spacing="1" >L3</text>
-<line x1="30" y1="376" x2="500" y2="376" stroke="#c8102e" stroke-width=".8" stroke-dasharray="5 4" opacity=".75"/>
-<text x="38" y="392" class="bebas" font-size="14" fill="#f0384b" text-anchor="start" letter-spacing="1" >L4</text>
-<line x1="30" y1="466" x2="500" y2="466" stroke="#c8102e" stroke-width=".8" stroke-dasharray="5 4" opacity=".75"/>
-<text x="38" y="482" class="bebas" font-size="14" fill="#f0384b" text-anchor="start" letter-spacing="1" >L5</text>
-<line x1="30" y1="536" x2="500" y2="536" stroke="#c8102e" stroke-width=".8" stroke-dasharray="5 4" opacity=".75"/>
-<text x="38" y="552" class="bebas" font-size="14" fill="#f0384b" text-anchor="start" letter-spacing="1" >L6</text>
-<line x1="30" y1="606" x2="500" y2="606" stroke="#c8102e" stroke-width=".8" stroke-dasharray="5 4" opacity=".75"/>
-<text x="38" y="622" class="bebas" font-size="14" fill="#f0384b" text-anchor="start" letter-spacing="1" >L7</text>
-<path id="route" d="M265 96 L232 130 L292 160 L242 200 L272 246 L256 300 L276 360 L240 410 L286 452 L250 492 L280 540 L255 590 L265 628" fill="none" stroke="#f4f2ed" stroke-width="1" stroke-dasharray="1 4" opacity=".7"/>
-<circle r="3.5" fill="#f0384b" stroke="#0b0b0b"><animateMotion dur="40s" repeatCount="indefinite"><mpath xlink:href="#route"/></animateMotion></circle>
-<circle cx="265" cy="571.0" r="5" fill="#c8102e" stroke="#f4f2ed" stroke-width="1.2"/>
-<circle cx="265" cy="571.0" r="5" fill="none" stroke="#f0384b" stroke-width="1.2"><animate attributeName="r" values="5;16" dur="2s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;0" dur="2s" repeatCount="indefinite"/></circle>
-<rect x="279" y="562.0" width="92" height="17" fill="#0b0b0b" stroke="#c8102e"/>
-<text x="325" y="574.5" class="plex" font-size="8.5" fill="#f4f2ed" text-anchor="middle" letter-spacing="1.5" >YOU ARE HERE</text>
-<text x="540" y="54" class="bebas" font-size="32" fill="#f4f2ed" text-anchor="start" letter-spacing="3" >HARSHUL&#x27;S DESCENT</text>
-<text x="964" y="46" class="plex" font-size="9" fill="#f0384b" text-anchor="end" letter-spacing="3" >DESCENT MAP</text>
-<text x="540" y="74" class="plex" font-size="8.5" fill="#aaa8a3" text-anchor="start" letter-spacing="1" >ONE LAYER PER STEP OF THE WAY DOWN</text>
-<path d="M504 113H532" stroke="#363636" stroke-dasharray="2 3"/>
-<text x="540" y="118" class="bebas" font-size="20" fill="#f0384b" text-anchor="start" letter-spacing="1" >L1</text>
-<text x="574" y="118" class="bebas" font-size="17" fill="#f4f2ed" text-anchor="start" letter-spacing="2" >EDGE OF THE ABYSS</text>
-<text x="964" y="118" class="plex" font-size="9" fill="#aaa8a3" text-anchor="end" letter-spacing="1" >2025</text>
-<text x="574" y="135" class="plex" font-size="10.5" fill="#dcdad5" text-anchor="start" letter-spacing="0" >Enrolled in B.Tech CSE (AI/ML) at RV University</text>
-<text x="574" y="151" class="plex" font-size="9"><tspan fill="#7c7a75">COST  </tspan><tspan fill="#aaa8a3">left the surface for good</tspan></text>
-<text x="964" y="151" class="plex" font-size="8.5" fill="#f0384b" text-anchor="end" letter-spacing="1" >→ 01 SURFACE SIGNAL</text>
-<path d="M504 183H532" stroke="#363636" stroke-dasharray="2 3"/>
-<text x="540" y="188" class="bebas" font-size="20" fill="#f0384b" text-anchor="start" letter-spacing="1" >L2</text>
-<text x="574" y="188" class="bebas" font-size="17" fill="#f4f2ed" text-anchor="start" letter-spacing="2" >FOREST OF TEMPTATION</text>
-<text x="964" y="188" class="plex" font-size="9" fill="#aaa8a3" text-anchor="end" letter-spacing="1" >2025</text>
-<text x="574" y="205" class="plex" font-size="10.5" fill="#dcdad5" text-anchor="start" letter-spacing="0" >Python first, then neural nets in PyTorch</text>
-<text x="574" y="221" class="plex" font-size="9"><tspan fill="#7c7a75">COST  </tspan><tspan fill="#aaa8a3">late nights and broken notebooks</tspan></text>
-<text x="964" y="221" class="plex" font-size="8.5" fill="#f0384b" text-anchor="end" letter-spacing="1" >→ 02 PINNED TRANSMISSIONS</text>
-<path d="M504 273H532" stroke="#363636" stroke-dasharray="2 3"/>
-<text x="540" y="278" class="bebas" font-size="20" fill="#f0384b" text-anchor="start" letter-spacing="1" >L3</text>
-<text x="574" y="278" class="bebas" font-size="17" fill="#f4f2ed" text-anchor="start" letter-spacing="2" >GREAT FAULT</text>
-<text x="964" y="278" class="plex" font-size="9" fill="#aaa8a3" text-anchor="end" letter-spacing="1" >DAILY</text>
-<text x="574" y="295" class="plex" font-size="10.5" fill="#dcdad5" text-anchor="start" letter-spacing="0" >Data structures and algorithms in Java, every day</text>
-<text x="574" y="311" class="plex" font-size="9"><tspan fill="#7c7a75">COST  </tspan><tspan fill="#aaa8a3">every wrong answer on LeetCode</tspan></text>
-<text x="964" y="311" class="plex" font-size="8.5" fill="#f0384b" text-anchor="end" letter-spacing="1" >→ 03 INSTRUMENTS</text>
-<path d="M504 393H532" stroke="#363636" stroke-dasharray="2 3"/>
-<text x="540" y="398" class="bebas" font-size="20" fill="#f0384b" text-anchor="start" letter-spacing="1" >L4</text>
-<text x="574" y="398" class="bebas" font-size="17" fill="#f4f2ed" text-anchor="start" letter-spacing="2" >THE GOBLETS OF GIANTS</text>
-<text x="964" y="398" class="plex" font-size="9" fill="#aaa8a3" text-anchor="end" letter-spacing="1" >DAILY DRIVER</text>
-<text x="574" y="415" class="plex" font-size="10.5" fill="#dcdad5" text-anchor="start" letter-spacing="0" >NixOS and KDE Plasma became the daily driver</text>
-<text x="574" y="431" class="plex" font-size="9"><tspan fill="#7c7a75">COST  </tspan><tspan fill="#aaa8a3">a whole weekend for one config</tspan></text>
-<text x="964" y="431" class="plex" font-size="8.5" fill="#f0384b" text-anchor="end" letter-spacing="1" >→ 04 THE MACHINE</text>
-<path d="M504 483H532" stroke="#363636" stroke-dasharray="2 3"/>
-<text x="540" y="488" class="bebas" font-size="20" fill="#f0384b" text-anchor="start" letter-spacing="1" >L5</text>
-<text x="574" y="488" class="bebas" font-size="17" fill="#f4f2ed" text-anchor="start" letter-spacing="2" >SEA OF CORPSES</text>
-<text x="964" y="488" class="plex" font-size="9" fill="#aaa8a3" text-anchor="end" letter-spacing="1" >2026</text>
-<text x="574" y="505" class="plex" font-size="10.5" fill="#dcdad5" text-anchor="start" letter-spacing="0" >Rust, and real projects: Enigmaa, Filevo, this page</text>
-<text x="574" y="521" class="plex" font-size="9"><tspan fill="#7c7a75">COST  </tspan><tspan fill="#aaa8a3">a long war with the borrow checker</tspan></text>
-<text x="964" y="521" class="plex" font-size="8.5" fill="#f0384b" text-anchor="end" letter-spacing="1" >→ 05 SIGNAL LOG</text>
-<path d="M504 553H532" stroke="#c8102e" stroke-dasharray="2 3"/>
-<text x="540" y="558" class="bebas" font-size="20" fill="#f0384b" text-anchor="start" letter-spacing="1" >L6</text>
-<text x="574" y="558" class="bebas" font-size="17" fill="#f4f2ed" text-anchor="start" letter-spacing="2" >CAPITAL OF THE UNRETURNED</text>
-<text x="964" y="558" class="plex" font-size="9" fill="#f0384b" text-anchor="end" letter-spacing="1" >NOW</text>
-<text x="574" y="575" class="plex" font-size="10.5" fill="#f4f2ed" text-anchor="start" letter-spacing="0" >Working toward first upstream KDE contributions</text>
-<text x="574" y="591" class="plex" font-size="9"><tspan fill="#7c7a75">COST  </tspan><tspan fill="#aaa8a3">reading code far bigger than mine</tspan></text>
-<text x="964" y="591" class="plex" font-size="8.5" fill="#f0384b" text-anchor="end" letter-spacing="1" >→ 06 OPEN A CHANNEL</text>
-<path d="M504 623H532" stroke="#363636" stroke-dasharray="2 3"/>
-<text x="540" y="628" class="bebas" font-size="20" fill="#f0384b" text-anchor="start" letter-spacing="1" >L7</text>
-<text x="574" y="628" class="bebas" font-size="17" fill="#f4f2ed" text-anchor="start" letter-spacing="2" >FINAL MAELSTROM</text>
-<text x="964" y="628" class="plex" font-size="9" fill="#aaa8a3" text-anchor="end" letter-spacing="1" >?????</text>
-<text x="574" y="645" class="plex" font-size="10.5" fill="#dcdad5" text-anchor="start" letter-spacing="0" >Unknown. Still descending.</text>
-<text x="574" y="661" class="plex" font-size="9"><tspan fill="#7c7a75">COST  </tspan><tspan fill="#aaa8a3">no one has come back to say</tspan></text>
-<text x="964" y="661" class="plex" font-size="8.5" fill="#f0384b" text-anchor="end" letter-spacing="1" >→ END OF PAGE</text>
-<line x1="36" y1="700" x2="964" y2="700" stroke="#363636"/>
-<text x="36" y="728" class="plex" font-size="9" fill="#f0384b" text-anchor="start" letter-spacing="3" >WHISTLE RANK</text>
-<text x="36" y="752" class="play" font-size="17" fill="#f4f2ed" text-anchor="start" letter-spacing="0" >Blue whistle, cleared to L2.</text>
-<text x="36" y="774" class="plex" font-size="9" fill="#aaa8a3" text-anchor="start" letter-spacing="0" >Earned from 212 contributions in 12 months.</text>
-<circle cx="409" cy="733" r="5" fill="none" stroke="#f4f2ed" stroke-width="1.4"/>
-<rect x="414" y="728" width="44" height="10" rx="5" fill="none" stroke="#f4f2ed" stroke-width="1.4"/>
-<rect x="450" y="725" width="6" height="3" fill="#f4f2ed"/>
-<text x="404" y="760" class="bebas" font-size="15" fill="#f4f2ed" text-anchor="start" letter-spacing="2" >BELL</text>
-<text x="404" y="776" class="plex" font-size="8.5" fill="#aaa8a3" text-anchor="start" letter-spacing="0" >0+</text>
-<text x="442" y="776" class="plex" font-size="8.5" fill="#aaa8a3" text-anchor="start" letter-spacing="0" >TRAINING</text>
-<circle cx="503" cy="733" r="5" fill="none" stroke="#f4f2ed" stroke-width="1.4"/>
-<rect x="508" y="728" width="44" height="10" rx="5" fill="none" stroke="#f4f2ed" stroke-width="1.4"/>
-<rect x="544" y="725" width="6" height="3" fill="#f4f2ed"/>
-<text x="498" y="760" class="bebas" font-size="15" fill="#f4f2ed" text-anchor="start" letter-spacing="2" >RED</text>
-<text x="498" y="776" class="plex" font-size="8.5" fill="#aaa8a3" text-anchor="start" letter-spacing="0" >50+</text>
-<text x="536" y="776" class="plex" font-size="8.5" fill="#aaa8a3" text-anchor="start" letter-spacing="0" >TO L1</text>
-<circle cx="597" cy="733" r="5" fill="none" stroke="#c8102e" stroke-width="1.4"/>
-<rect x="602" y="728" width="44" height="10" rx="5" fill="#c8102e" stroke="#c8102e" stroke-width="1.4"/>
-<rect x="638" y="725" width="6" height="3" fill="#c8102e"/>
-<text x="592" y="760" class="bebas" font-size="15" fill="#f4f2ed" text-anchor="start" letter-spacing="2" >BLUE</text>
-<text x="592" y="776" class="plex" font-size="8.5" fill="#aaa8a3" text-anchor="start" letter-spacing="0" >200+</text>
-<text x="630" y="776" class="plex" font-size="8.5" fill="#aaa8a3" text-anchor="start" letter-spacing="0" >TO L2</text>
-<circle cx="691" cy="733" r="5" fill="none" stroke="#7c7a75" stroke-width="1.4"/>
-<rect x="696" y="728" width="44" height="10" rx="5" fill="none" stroke="#7c7a75" stroke-width="1.4"/>
-<rect x="732" y="725" width="6" height="3" fill="#7c7a75"/>
-<text x="686" y="760" class="bebas" font-size="15" fill="#7c7a75" text-anchor="start" letter-spacing="2" >MOON</text>
-<text x="686" y="776" class="plex" font-size="8.5" fill="#7c7a75" text-anchor="start" letter-spacing="0" >600+</text>
-<text x="724" y="776" class="plex" font-size="8.5" fill="#7c7a75" text-anchor="start" letter-spacing="0" >TO L3</text>
-<circle cx="785" cy="733" r="5" fill="none" stroke="#7c7a75" stroke-width="1.4"/>
-<rect x="790" y="728" width="44" height="10" rx="5" fill="none" stroke="#7c7a75" stroke-width="1.4"/>
-<rect x="826" y="725" width="6" height="3" fill="#7c7a75"/>
-<text x="780" y="760" class="bebas" font-size="15" fill="#7c7a75" text-anchor="start" letter-spacing="2" >BLACK</text>
-<text x="780" y="776" class="plex" font-size="8.5" fill="#7c7a75" text-anchor="start" letter-spacing="0" >1500+</text>
-<text x="818" y="776" class="plex" font-size="8.5" fill="#7c7a75" text-anchor="start" letter-spacing="0" >TO L5</text>
-<circle cx="879" cy="733" r="5" fill="none" stroke="#7c7a75" stroke-width="1.4"/>
-<rect x="884" y="728" width="44" height="10" rx="5" fill="none" stroke="#7c7a75" stroke-width="1.4"/>
-<rect x="920" y="725" width="6" height="3" fill="#7c7a75"/>
-<text x="874" y="760" class="bebas" font-size="15" fill="#7c7a75" text-anchor="start" letter-spacing="2" >WHITE</text>
-<text x="874" y="776" class="plex" font-size="8.5" fill="#7c7a75" text-anchor="start" letter-spacing="0" >4000+</text>
-<text x="912" y="776" class="plex" font-size="8.5" fill="#7c7a75" text-anchor="start" letter-spacing="0" >ANY DEPTH</text>
+<text x="265" y="680" class="plex" font-size="8.5" fill="#aa96c8" text-anchor="middle" letter-spacing="2" >THE NETHERWORLD&#x27;S BOTTOM  ·  DEPTH UNKNOWN</text>
+<text x="38" y="112" class="bebas" font-size="14" fill="#c4b2fd" text-anchor="start" letter-spacing="1" >L1</text>
+<line x1="30" y1="166" x2="500" y2="166" stroke="#a78bfa" stroke-width=".8" stroke-dasharray="5 4" opacity=".75"/>
+<text x="38" y="182" class="bebas" font-size="14" fill="#c4b2fd" text-anchor="start" letter-spacing="1" >L2</text>
+<line x1="30" y1="256" x2="500" y2="256" stroke="#a78bfa" stroke-width=".8" stroke-dasharray="5 4" opacity=".75"/>
+<text x="38" y="272" class="bebas" font-size="14" fill="#c4b2fd" text-anchor="start" letter-spacing="1" >L3</text>
+<line x1="30" y1="376" x2="500" y2="376" stroke="#a78bfa" stroke-width=".8" stroke-dasharray="5 4" opacity=".75"/>
+<text x="38" y="392" class="bebas" font-size="14" fill="#c4b2fd" text-anchor="start" letter-spacing="1" >L4</text>
+<line x1="30" y1="466" x2="500" y2="466" stroke="#a78bfa" stroke-width=".8" stroke-dasharray="5 4" opacity=".75"/>
+<text x="38" y="482" class="bebas" font-size="14" fill="#c4b2fd" text-anchor="start" letter-spacing="1" >L5</text>
+<line x1="30" y1="536" x2="500" y2="536" stroke="#a78bfa" stroke-width=".8" stroke-dasharray="5 4" opacity=".75"/>
+<text x="38" y="552" class="bebas" font-size="14" fill="#c4b2fd" text-anchor="start" letter-spacing="1" >L6</text>
+<line x1="30" y1="606" x2="500" y2="606" stroke="#a78bfa" stroke-width=".8" stroke-dasharray="5 4" opacity=".75"/>
+<text x="38" y="622" class="bebas" font-size="14" fill="#c4b2fd" text-anchor="start" letter-spacing="1" >L7</text>
+<path id="route" d="M265 96 L232 130 L292 160 L242 200 L272 246 L256 300 L276 360 L240 410 L286 452 L250 492 L280 540 L255 590 L265 628" fill="none" stroke="#f2ebff" stroke-width="1" stroke-dasharray="1 4" opacity=".7"/>
+<circle r="3.5" fill="#c4b2fd" stroke="#141426"><animateMotion dur="40s" repeatCount="indefinite"><mpath xlink:href="#route"/></animateMotion></circle>
+<circle cx="265" cy="571.0" r="5" fill="#a78bfa" stroke="#f2ebff" stroke-width="1.2"/>
+<circle cx="265" cy="571.0" r="5" fill="none" stroke="#c4b2fd" stroke-width="1.2"><animate attributeName="r" values="5;16" dur="2s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;0" dur="2s" repeatCount="indefinite"/></circle>
+<rect x="279" y="562.0" width="92" height="17" fill="#141426" stroke="#a78bfa"/>
+<text x="325" y="574.5" class="plex" font-size="8.5" fill="#f2ebff" text-anchor="middle" letter-spacing="1.5" >YOU ARE HERE</text>
+<text x="540" y="54" class="bebas" font-size="32" fill="#f2ebff" text-anchor="start" letter-spacing="3" >HARSHUL&#x27;S DESCENT</text>
+<text x="964" y="46" class="plex" font-size="9" fill="#c4b2fd" text-anchor="end" letter-spacing="3" >DESCENT MAP</text>
+<text x="540" y="74" class="plex" font-size="8.5" fill="#aa96c8" text-anchor="start" letter-spacing="1" >ONE LAYER PER STEP OF THE WAY DOWN</text>
+<path d="M504 113H532" stroke="#3a3458" stroke-dasharray="2 3"/>
+<text x="540" y="118" class="bebas" font-size="20" fill="#c4b2fd" text-anchor="start" letter-spacing="1" >L1</text>
+<text x="574" y="118" class="bebas" font-size="17" fill="#f2ebff" text-anchor="start" letter-spacing="2" >EDGE OF THE ABYSS</text>
+<text x="964" y="118" class="plex" font-size="9" fill="#aa96c8" text-anchor="end" letter-spacing="1" >2025</text>
+<text x="574" y="135" class="plex" font-size="10.5" fill="#ddd4f0" text-anchor="start" letter-spacing="0" >Enrolled in B.Tech CSE (AI/ML) at RV University</text>
+<text x="574" y="151" class="plex" font-size="9"><tspan fill="#7a6e96">COST  </tspan><tspan fill="#aa96c8">left the surface for good</tspan></text>
+<text x="964" y="151" class="plex" font-size="8.5" fill="#c4b2fd" text-anchor="end" letter-spacing="1" >→ 01 SURFACE SIGNAL</text>
+<path d="M504 183H532" stroke="#3a3458" stroke-dasharray="2 3"/>
+<text x="540" y="188" class="bebas" font-size="20" fill="#c4b2fd" text-anchor="start" letter-spacing="1" >L2</text>
+<text x="574" y="188" class="bebas" font-size="17" fill="#f2ebff" text-anchor="start" letter-spacing="2" >FOREST OF TEMPTATION</text>
+<text x="964" y="188" class="plex" font-size="9" fill="#aa96c8" text-anchor="end" letter-spacing="1" >2025</text>
+<text x="574" y="205" class="plex" font-size="10.5" fill="#ddd4f0" text-anchor="start" letter-spacing="0" >Python first, then neural nets in PyTorch</text>
+<text x="574" y="221" class="plex" font-size="9"><tspan fill="#7a6e96">COST  </tspan><tspan fill="#aa96c8">late nights and broken notebooks</tspan></text>
+<text x="964" y="221" class="plex" font-size="8.5" fill="#c4b2fd" text-anchor="end" letter-spacing="1" >→ 02 PINNED TRANSMISSIONS</text>
+<path d="M504 273H532" stroke="#3a3458" stroke-dasharray="2 3"/>
+<text x="540" y="278" class="bebas" font-size="20" fill="#c4b2fd" text-anchor="start" letter-spacing="1" >L3</text>
+<text x="574" y="278" class="bebas" font-size="17" fill="#f2ebff" text-anchor="start" letter-spacing="2" >GREAT FAULT</text>
+<text x="964" y="278" class="plex" font-size="9" fill="#aa96c8" text-anchor="end" letter-spacing="1" >DAILY</text>
+<text x="574" y="295" class="plex" font-size="10.5" fill="#ddd4f0" text-anchor="start" letter-spacing="0" >Data structures and algorithms in Java, every day</text>
+<text x="574" y="311" class="plex" font-size="9"><tspan fill="#7a6e96">COST  </tspan><tspan fill="#aa96c8">every wrong answer on LeetCode</tspan></text>
+<text x="964" y="311" class="plex" font-size="8.5" fill="#c4b2fd" text-anchor="end" letter-spacing="1" >→ 03 INSTRUMENTS</text>
+<path d="M504 393H532" stroke="#3a3458" stroke-dasharray="2 3"/>
+<text x="540" y="398" class="bebas" font-size="20" fill="#c4b2fd" text-anchor="start" letter-spacing="1" >L4</text>
+<text x="574" y="398" class="bebas" font-size="17" fill="#f2ebff" text-anchor="start" letter-spacing="2" >THE GOBLETS OF GIANTS</text>
+<text x="964" y="398" class="plex" font-size="9" fill="#aa96c8" text-anchor="end" letter-spacing="1" >DAILY DRIVER</text>
+<text x="574" y="415" class="plex" font-size="10.5" fill="#ddd4f0" text-anchor="start" letter-spacing="0" >NixOS and KDE Plasma became the daily driver</text>
+<text x="574" y="431" class="plex" font-size="9"><tspan fill="#7a6e96">COST  </tspan><tspan fill="#aa96c8">a whole weekend for one config</tspan></text>
+<text x="964" y="431" class="plex" font-size="8.5" fill="#c4b2fd" text-anchor="end" letter-spacing="1" >→ 04 THE MACHINE</text>
+<path d="M504 483H532" stroke="#3a3458" stroke-dasharray="2 3"/>
+<text x="540" y="488" class="bebas" font-size="20" fill="#c4b2fd" text-anchor="start" letter-spacing="1" >L5</text>
+<text x="574" y="488" class="bebas" font-size="17" fill="#f2ebff" text-anchor="start" letter-spacing="2" >SEA OF CORPSES</text>
+<text x="964" y="488" class="plex" font-size="9" fill="#aa96c8" text-anchor="end" letter-spacing="1" >2026</text>
+<text x="574" y="505" class="plex" font-size="10.5" fill="#ddd4f0" text-anchor="start" letter-spacing="0" >Rust, and real projects: Enigmaa, Filevo, this page</text>
+<text x="574" y="521" class="plex" font-size="9"><tspan fill="#7a6e96">COST  </tspan><tspan fill="#aa96c8">a long war with the borrow checker</tspan></text>
+<text x="964" y="521" class="plex" font-size="8.5" fill="#c4b2fd" text-anchor="end" letter-spacing="1" >→ 05 SIGNAL LOG</text>
+<path d="M504 553H532" stroke="#a78bfa" stroke-dasharray="2 3"/>
+<text x="540" y="558" class="bebas" font-size="20" fill="#c4b2fd" text-anchor="start" letter-spacing="1" >L6</text>
+<text x="574" y="558" class="bebas" font-size="17" fill="#f2ebff" text-anchor="start" letter-spacing="2" >CAPITAL OF THE UNRETURNED</text>
+<text x="964" y="558" class="plex" font-size="9" fill="#c4b2fd" text-anchor="end" letter-spacing="1" >NOW</text>
+<text x="574" y="575" class="plex" font-size="10.5" fill="#f2ebff" text-anchor="start" letter-spacing="0" >Working toward first upstream KDE contributions</text>
+<text x="574" y="591" class="plex" font-size="9"><tspan fill="#7a6e96">COST  </tspan><tspan fill="#aa96c8">reading code far bigger than mine</tspan></text>
+<text x="964" y="591" class="plex" font-size="8.5" fill="#c4b2fd" text-anchor="end" letter-spacing="1" >→ 06 OPEN A CHANNEL</text>
+<path d="M504 623H532" stroke="#3a3458" stroke-dasharray="2 3"/>
+<text x="540" y="628" class="bebas" font-size="20" fill="#c4b2fd" text-anchor="start" letter-spacing="1" >L7</text>
+<text x="574" y="628" class="bebas" font-size="17" fill="#f2ebff" text-anchor="start" letter-spacing="2" >FINAL MAELSTROM</text>
+<text x="964" y="628" class="plex" font-size="9" fill="#aa96c8" text-anchor="end" letter-spacing="1" >?????</text>
+<text x="574" y="645" class="plex" font-size="10.5" fill="#ddd4f0" text-anchor="start" letter-spacing="0" >Unknown. Still descending.</text>
+<text x="574" y="661" class="plex" font-size="9"><tspan fill="#7a6e96">COST  </tspan><tspan fill="#aa96c8">no one has come back to say</tspan></text>
+<text x="964" y="661" class="plex" font-size="8.5" fill="#c4b2fd" text-anchor="end" letter-spacing="1" >→ END OF PAGE</text>
+<line x1="36" y1="700" x2="964" y2="700" stroke="#3a3458"/>
+<text x="36" y="728" class="plex" font-size="9" fill="#c4b2fd" text-anchor="start" letter-spacing="3" >WHISTLE RANK</text>
+<text x="36" y="752" class="play" font-size="17" fill="#f2ebff" text-anchor="start" letter-spacing="0" >Blue whistle, cleared to L2.</text>
+<text x="36" y="774" class="plex" font-size="9" fill="#aa96c8" text-anchor="start" letter-spacing="0" >Earned from 212 contributions in 12 months.</text>
+<circle cx="409" cy="733" r="5" fill="none" stroke="#f2ebff" stroke-width="1.4"/>
+<rect x="414" y="728" width="44" height="10" rx="5" fill="none" stroke="#f2ebff" stroke-width="1.4"/>
+<rect x="450" y="725" width="6" height="3" fill="#f2ebff"/>
+<text x="404" y="760" class="bebas" font-size="15" fill="#f2ebff" text-anchor="start" letter-spacing="2" >BELL</text>
+<text x="404" y="776" class="plex" font-size="8.5" fill="#aa96c8" text-anchor="start" letter-spacing="0" >0+</text>
+<text x="442" y="776" class="plex" font-size="8.5" fill="#aa96c8" text-anchor="start" letter-spacing="0" >TRAINING</text>
+<circle cx="503" cy="733" r="5" fill="none" stroke="#f2ebff" stroke-width="1.4"/>
+<rect x="508" y="728" width="44" height="10" rx="5" fill="none" stroke="#f2ebff" stroke-width="1.4"/>
+<rect x="544" y="725" width="6" height="3" fill="#f2ebff"/>
+<text x="498" y="760" class="bebas" font-size="15" fill="#f2ebff" text-anchor="start" letter-spacing="2" >RED</text>
+<text x="498" y="776" class="plex" font-size="8.5" fill="#aa96c8" text-anchor="start" letter-spacing="0" >50+</text>
+<text x="536" y="776" class="plex" font-size="8.5" fill="#aa96c8" text-anchor="start" letter-spacing="0" >TO L1</text>
+<circle cx="597" cy="733" r="5" fill="none" stroke="#a78bfa" stroke-width="1.4"/>
+<rect x="602" y="728" width="44" height="10" rx="5" fill="#a78bfa" stroke="#a78bfa" stroke-width="1.4"/>
+<rect x="638" y="725" width="6" height="3" fill="#a78bfa"/>
+<text x="592" y="760" class="bebas" font-size="15" fill="#f2ebff" text-anchor="start" letter-spacing="2" >BLUE</text>
+<text x="592" y="776" class="plex" font-size="8.5" fill="#aa96c8" text-anchor="start" letter-spacing="0" >200+</text>
+<text x="630" y="776" class="plex" font-size="8.5" fill="#aa96c8" text-anchor="start" letter-spacing="0" >TO L2</text>
+<circle cx="691" cy="733" r="5" fill="none" stroke="#7a6e96" stroke-width="1.4"/>
+<rect x="696" y="728" width="44" height="10" rx="5" fill="none" stroke="#7a6e96" stroke-width="1.4"/>
+<rect x="732" y="725" width="6" height="3" fill="#7a6e96"/>
+<text x="686" y="760" class="bebas" font-size="15" fill="#7a6e96" text-anchor="start" letter-spacing="2" >MOON</text>
+<text x="686" y="776" class="plex" font-size="8.5" fill="#7a6e96" text-anchor="start" letter-spacing="0" >600+</text>
+<text x="724" y="776" class="plex" font-size="8.5" fill="#7a6e96" text-anchor="start" letter-spacing="0" >TO L3</text>
+<circle cx="785" cy="733" r="5" fill="none" stroke="#7a6e96" stroke-width="1.4"/>
+<rect x="790" y="728" width="44" height="10" rx="5" fill="none" stroke="#7a6e96" stroke-width="1.4"/>
+<rect x="826" y="725" width="6" height="3" fill="#7a6e96"/>
+<text x="780" y="760" class="bebas" font-size="15" fill="#7a6e96" text-anchor="start" letter-spacing="2" >BLACK</text>
+<text x="780" y="776" class="plex" font-size="8.5" fill="#7a6e96" text-anchor="start" letter-spacing="0" >1500+</text>
+<text x="818" y="776" class="plex" font-size="8.5" fill="#7a6e96" text-anchor="start" letter-spacing="0" >TO L5</text>
+<circle cx="879" cy="733" r="5" fill="none" stroke="#7a6e96" stroke-width="1.4"/>
+<rect x="884" y="728" width="44" height="10" rx="5" fill="none" stroke="#7a6e96" stroke-width="1.4"/>
+<rect x="920" y="725" width="6" height="3" fill="#7a6e96"/>
+<text x="874" y="760" class="bebas" font-size="15" fill="#7a6e96" text-anchor="start" letter-spacing="2" >WHITE</text>
+<text x="874" y="776" class="plex" font-size="8.5" fill="#7a6e96" text-anchor="start" letter-spacing="0" >4000+</text>
+<text x="912" y="776" class="plex" font-size="8.5" fill="#7a6e96" text-anchor="start" letter-spacing="0" >ANY DEPTH</text>
 <rect x="1" y="1" width="998" height="798" rx="8" filter="url(#grain)" opacity=".045" pointer-events="none"/>
 </svg>

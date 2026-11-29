@@ -40,20 +40,36 @@ OFFLINE = "--offline" in sys.argv
 # Palette: Tokyo Ghoul manga. Ink black, off-white paper, one blood red.
 # Greys are kept bright enough to read on a phone. Nixie orange-red is only for
 # the Steins;Gate meter.
-C = {
-    "ink": "#0b0b0b",
-    "panel": "#141414",
-    "line": "#363636",
-    "red": "#c8102e",        # strokes, fills, highlights
-    "red_hi": "#f0384b",     # red text (brighter for legibility)
-    "red_dk": "#5c0a14",
-    "paper": "#f4f2ed",
-    "text": "#dcdad5",
-    "muted": "#aaa8a3",
-    "dim": "#7c7a75",
-    "nixie": "#ff5f2e",
-    "nixie_core": "#ffd8c8",
+THEMES = {
+    # Tokyo Ghoul manga: ink black, off-white paper, one blood red.
+    "manga": {
+        "ink": "#0b0b0b", "panel": "#141414", "line": "#363636",
+        "red": "#c8102e", "red_hi": "#f0384b", "red_dk": "#5c0a14",
+        "paper": "#f4f2ed", "text": "#dcdad5", "muted": "#aaa8a3", "dim": "#7c7a75",
+        "nixie": "#ff5f2e", "nixie_core": "#ffd8c8",
+        "wire": "#3d3d3d", "fill": "#1c1c1c", "pit": "#262626",
+        "ramp": ["#c8102e", "#f4f2ed", "#9e9c97", "#5f5d59", "#7d0e1b"],
+    },
+    # The LainWired KDE colour scheme on the desktop: indigo night, violet accent.
+    "lainwired": {
+        "ink": "#141426", "panel": "#1a1a30", "line": "#3a3458",
+        "red": "#a78bfa", "red_hi": "#c4b2fd", "red_dk": "#3b2a6e",
+        "paper": "#f2ebff", "text": "#ddd4f0", "muted": "#aa96c8", "dim": "#7a6e96",
+        "nixie": "#ff6b9d", "nixie_core": "#ffd6e5",
+        "wire": "#3a3458", "fill": "#1e1a34", "pit": "#241f3a",
+        "ramp": ["#a78bfa", "#f2ebff", "#67e8f9", "#ff6b9d", "#f0c060"],
+    },
 }
+# Pick with `theme:` in status.yml (read here because the palette is baked into module-level strings).
+_m = re.search(r'^theme:\s*"?(\w+)', STATUS.read_text(encoding="utf-8"), re.M) if STATUS.exists() else None
+C = THEMES.get(_m.group(1) if _m else "manga", THEMES["manga"])
+
+
+def duo_tables(*cols):
+    """feComponentTransfer tables that map image brightness onto these palette colours."""
+    rgb = [[int(c[i:i + 2], 16) / 255 for i in (1, 3, 5)] for c in cols]
+    return "".join(f'<feFunc{ch} type="table" tableValues="{" ".join(f"{v[k]:.2f}" for v in rgb)}"/>'
+                   for k, ch in enumerate("RGB"))
 
 # Made in Abyss layer names double as section depths. Lain calls its episodes
 # "Layer:01" and so on, so one label carries both shows.
@@ -429,7 +445,7 @@ def wires(w, y0=18, opacity=".5", signal=True):
     for i, (sag, off) in enumerate([(26, 0), (34, 9), (20, 17), (40, 24)]):
         y = y0 + off
         d = f"M-10 {y} Q {w*0.25} {y+sag} {w*0.5} {y+4} T {w+10} {y+2}"
-        paths.append(f'<path id="wire{i}" d="{d}" fill="none" stroke="#3d3d3d" stroke-width="{1.2 - i*0.15:.2f}"/>')
+        paths.append(f'<path id="wire{i}" d="{d}" fill="none" stroke="{C["wire"]}" stroke-width="{1.2 - i*0.15:.2f}"/>')
     pulse = ""
     if signal:
         pulse = (f'<circle r="1.8" fill="{C["red_hi"]}"><animateMotion dur="9s" repeatCount="indefinite">'
@@ -502,14 +518,14 @@ def abyss_map(here=0):
     defs = f"""<pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
 <line x1="0" y1="0" x2="0" y2="6" stroke="{C['paper']}" stroke-width=".7" opacity=".2"/></pattern>
 <pattern id="tone" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="2.5" cy="2.5" r="1" fill="{C['paper']}" opacity=".35"/></pattern>
-<linearGradient id="pit" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#262626"/>
-<stop offset=".45" stop-color="#0b0b0b"/><stop offset=".85" stop-color="#1a0508"/><stop offset="1" stop-color="{C['red_dk']}"/></linearGradient>
+<linearGradient id="pit" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{C['pit']}"/>
+<stop offset=".45" stop-color="{C['ink']}"/><stop offset=".85" stop-color="#1a0508"/><stop offset="1" stop-color="{C['red_dk']}"/></linearGradient>
 <radialGradient id="core" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="{C['red_hi']}"/><stop offset="1" stop-color="{C['red']}" stop-opacity="0"/></radialGradient>"""
     b = []
     # Pit interior, then rock walls with manga hatching and an ink edge
     b.append(f'<polygon points="{pts(LW)} {pts(reversed(RW))}" fill="url(#pit)"/>')
     for wall in (f"30,{bottom} 30,96 {pts(LW)}", f"500,{bottom} 500,96 {pts(RW)}"):
-        b.append(f'<polygon points="{wall}" fill="#1c1c1c"/>')
+        b.append(f'<polygon points="{wall}" fill="{C["fill"]}"/>')
         b.append(f'<polygon points="{wall}" fill="url(#hatch)"/>')
     for seq in (LW, RW):
         b.append(f'<polyline points="{pts(seq)}" fill="none" stroke="{C["paper"]}" stroke-width="1.4" stroke-linejoin="round"/>')
@@ -533,7 +549,7 @@ def abyss_map(here=0):
     # L2 Forest of Temptation, with the Inverted Forest hanging under an overhang
     for x in range(140, 182, 10):
         b.append(f'<path d="M{x} 196 l5 -14 l5 14z" fill="{C["ink"]}" stroke="{C["paper"]}" stroke-width=".8"/>')
-    b.append(f'<path d="M148 216 L262 206 L268 213 L148 224z" fill="#1c1c1c" stroke="{C["paper"]}" stroke-width="1"/>')
+    b.append(f'<path d="M148 216 L262 206 L268 213 L148 224z" fill="{C["fill"]}" stroke="{C["paper"]}" stroke-width="1"/>')
     for x in range(160, 262, 13):
         b.append(f'<path d="M{x} 222 l5 16 l5 -16z" fill="{C["ink"]}" stroke="{C["paper"]}" stroke-width=".8"/>')
     # L3 Great Fault: caves in a sheer wall and a switchback trail
@@ -544,7 +560,7 @@ def abyss_map(here=0):
     # L4 Goblets of Giants: cup-shaped growths spilling water
     for gx, gy, r in [(196, 398, 24), (318, 392, 28), (258, 426, 20)]:
         b.append(f'<path d="M{gx-r} {gy} Q{gx} {gy + r*1.1} {gx+r} {gy}Z" fill="{C["ink"]}" stroke="{C["paper"]}" stroke-width="1.1"/>')
-        b.append(f'<ellipse cx="{gx}" cy="{gy}" rx="{r}" ry="3.5" fill="#1c1c1c" stroke="{C["paper"]}" stroke-width="1.1"/>')
+        b.append(f'<ellipse cx="{gx}" cy="{gy}" rx="{r}" ry="3.5" fill="{C["fill"]}" stroke="{C["paper"]}" stroke-width="1.1"/>')
         b.append(f'<path d="M{gx} {gy + r*.55} V{gy + r + 14} M{gx-7} {gy + r + 14} H{gx+7}" stroke="{C["paper"]}" stroke-width="1.1"/>')
         for side in (-1, 1):
             x = gx + side * r
@@ -560,8 +576,8 @@ def abyss_map(here=0):
     for x, h, broken in [(170, 26, 1), (184, 40, 0), (200, 18, 1), (214, 52, 1), (232, 30, 0), (300, 46, 1), (316, 22, 0), (330, 36, 1), (346, 16, 0)]:
         top = 600 - h
         d = f"M{x} 600 V{top + (6 if broken else 0)} l4 {-6 if broken else 0} l4 5 l4 -3 V600z"
-        b.append(f'<path d="{d}" fill="#1c1c1c" stroke="{C["paper"]}" stroke-width=".8"/>')
-    b.append(f'<path d="M248 600 a17 17 0 0 1 34 0z" fill="#1c1c1c" stroke="{C["paper"]}" stroke-width=".8"/>')
+        b.append(f'<path d="{d}" fill="{C["fill"]}" stroke="{C["paper"]}" stroke-width=".8"/>')
+    b.append(f'<path d="M248 600 a17 17 0 0 1 34 0z" fill="{C["fill"]}" stroke="{C["paper"]}" stroke-width=".8"/>')
     # L7 Final Maelstrom and the bottom
     spiral = "M265 632 " + " ".join(f"a{r} {r} 0 0 1 {(-1)**k * 2 * r} 0" for k, r in enumerate([3, 6, 9, 12, 15, 18]))
     b.append(f'<g><path d="{spiral}" fill="none" stroke="{C["red_hi"]}" stroke-width="1.3"/>'
@@ -654,16 +670,13 @@ def hero(st, stats, today):
 
     duo = f"""<filter id="duo" color-interpolation-filters="sRGB">
 <feColorMatrix type="saturate" values="0"/>
-<feComponentTransfer><feFuncR type="table" tableValues=".04 .07 .72 .9"/><feFuncG type="table" tableValues=".04 .07 .71 .89"/>
-<feFuncB type="table" tableValues=".04 .07 .69 .87"/></feComponentTransfer></filter>
+<feComponentTransfer>{duo_tables(C['ink'], C['panel'], C['muted'], C['paper'])}</feComponentTransfer></filter>
 <filter id="duo2" color-interpolation-filters="sRGB">
 <feColorMatrix type="saturate" values="0"/>
-<feComponentTransfer><feFuncR type="table" tableValues=".04 .1 .8 .93"/><feFuncG type="table" tableValues=".04 .1 .79 .92"/>
-<feFuncB type="table" tableValues=".04 .1 .77 .9"/></feComponentTransfer></filter>
+<feComponentTransfer>{duo_tables(C['ink'], C['panel'], C['muted'], C['paper'])}</feComponentTransfer></filter>
 <filter id="duored" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/>
-<feComponentTransfer><feFuncR type="table" tableValues=".04 .78"/><feFuncG type="table" tableValues=".04 .06"/>
-<feFuncB type="table" tableValues=".04 .18"/></feComponentTransfer></filter>
-<pattern id="tone" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="2.5" cy="2.5" r="1.05" fill="#f4f2ed"/></pattern>
+<feComponentTransfer>{duo_tables(C['ink'], C['red'])}</feComponentTransfer></filter>
+<pattern id="tone" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="2.5" cy="2.5" r="1.05" fill="{C['paper']}"/></pattern>
 <radialGradient id="toneFade" cx="1" cy="0" r="1"><stop offset="0" stop-color="#fff"/><stop offset=".7" stop-color="#fff" stop-opacity="0"/></radialGradient>
 <mask id="toneMask"><rect width="1000" height="560" fill="url(#toneFade)"/></mask>
 <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2" result="b"/>
@@ -687,7 +700,7 @@ def hero(st, stats, today):
     body.append(f'<line x1="46" y1="14" x2="46" y2="{H-14}" stroke="{C["line"]}"/>')
 
     # Telephone pole, top right
-    body.append(f'<g stroke="#3d3d3d" stroke-width="2" opacity=".55"><line x1="858" y1="6" x2="858" y2="210"/>'
+    body.append(f'<g stroke="{C["wire"]}" stroke-width="2" opacity=".55"><line x1="858" y1="6" x2="858" y2="210"/>'
                 f'<line x1="836" y1="22" x2="880" y2="22"/><line x1="842" y1="34" x2="874" y2="34"/></g>')
 
     # ---- Left column -------------------------------------------------------
@@ -900,7 +913,7 @@ def about_card(st):
     return svg_doc(W, H, "\n".join(body), ("Bebas", "Plex", "Playfair"), title=f"About: {desc}")
 
 
-RAMP = ["#c8102e", "#f4f2ed", "#9e9c97", "#5f5d59", "#7d0e1b"]
+RAMP = C["ramp"]
 
 
 def pick_text(r, override):
@@ -1109,8 +1122,7 @@ def system_card(st):
         body.append(text(fx + 70, 92 + j * 20, v, "plex", 9, C["text"]))
     body.append(text(964, H - 18, "SPECS READ FROM FASTFETCH · " + clean(s.get("synced", "")), "plex", 7.5, C["dim"], "end", ls=2))
     duo = f"""<filter id="duo2" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/>
-<feComponentTransfer><feFuncR type="table" tableValues=".04 .95"/><feFuncG type="table" tableValues=".04 .15"/>
-<feFuncB type="table" tableValues=".04 .25"/></feComponentTransfer></filter>"""
+<feComponentTransfer>{duo_tables(C['ink'], C['red_hi'])}</feComponentTransfer></filter>"""
     title = "System. " + "; ".join(f"{k.title()}: {v}" for k, v in rows)
     return svg_doc(W, H, "\n".join(body), ("Bebas", "Plex"), duo, title)
 
@@ -1389,8 +1401,7 @@ def hero_m(st, stats):
     img = ASSETS / "img"
     W = MW
     defs = f"""<filter id="duo" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/>
-<feComponentTransfer><feFuncR type="table" tableValues=".04 .07 .72 .9"/><feFuncG type="table" tableValues=".04 .07 .71 .89"/>
-<feFuncB type="table" tableValues=".04 .07 .69 .87"/></feComponentTransfer></filter>
+<feComponentTransfer>{duo_tables(C['ink'], C['panel'], C['muted'], C['paper'])}</feComponentTransfer></filter>
 <clipPath id="pclip"><polygon points="40,20 460,20 440,330 20,330"/></clipPath>
 <linearGradient id="fadeB" x1="0" y1="0" x2="0" y2="1"><stop offset=".5" stop-color="{C['ink']}" stop-opacity="0"/>
 <stop offset="1" stop-color="{C['ink']}" stop-opacity=".95"/></linearGradient>
@@ -1547,8 +1558,7 @@ def system_m(st):
     b.append(text(20, y, "SPECS READ FROM FASTFETCH · " + clean(s.get("synced", "")), "plex", 10.5, C["dim"], ls=1.5))
     H = y + 22
     duo = f"""<filter id="duo2" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/>
-<feComponentTransfer><feFuncR type="table" tableValues=".04 .95"/><feFuncG type="table" tableValues=".04 .15"/>
-<feFuncB type="table" tableValues=".04 .25"/></feComponentTransfer></filter>"""
+<feComponentTransfer>{duo_tables(C['ink'], C['red_hi'])}</feComponentTransfer></filter>"""
     title = "System. " + "; ".join(f"{k.title()}: {v}" for k, v in rows)
     return svg_doc(W, H, "\n".join(b), ("Bebas", "Plex"), duo, title)
 
@@ -1637,6 +1647,9 @@ def bust_cache():
         return f"{m.group(1)}?v={hashlib.sha1(f.read_bytes()).hexdigest()[:8]}" if f.exists() else m.group(0)
 
     new = re.sub(r"(assets/[\w./-]+\.(?:svg|png|jpg|gif))(?:\?v=\w+)?", stamp, src)
+    # shields.io badges follow the theme too
+    new = re.sub(r"-[0-9a-f]{6}\?style=for-the-badge&labelColor=[0-9a-f]{6}",
+                 f"-{C['red'][1:]}?style=for-the-badge&labelColor={C['ink'][1:]}", new)
     if new != src:
         README.write_text(new, encoding="utf-8")
         print("  stamped README.md asset links")
@@ -1676,7 +1689,7 @@ def sync_system():
     fields = {
         "user": pw.pw_name,
         "host": socket.gethostname(),
-        "os": f"{osr.get('prettyName','')} {ker.get('architecture','')}".strip(),
+        "os": f"{re.sub(r' [(][^)]*Edition[)]', '', osr.get('prettyName',''))} {ker.get('architecture','')}".strip(),
         "kernel": f"{ker.get('name','')} {ker.get('release','')}".strip(),
         "machine": f"{host.get('vendor','').title()} {host.get('family','')}".strip(),
         "desktop": f"{de.get('prettyName','')} {de.get('version','')} ({wm.get('protocolName','')})".replace(" ()", ""),

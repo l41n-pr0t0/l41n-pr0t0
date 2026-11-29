@@ -9,39 +9,39 @@
 <defs><filter id="grain" x="0" y="0" width="100%" height="100%">
 <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/>
 <feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .55 0"/></filter></defs>
-<rect x=".5" y=".5" width="479" height="849" rx="8" fill="#0b0b0b" stroke="#363636"/>
-<text x="20" y="52" class="play" font-size="23" fill="#f4f2ed" text-anchor="start" letter-spacing="0" >I build systems where neural</text>
-<text x="20" y="84" class="play" font-size="23" fill="#f4f2ed" text-anchor="start" letter-spacing="0" >algorithms meet physical data, and</text>
-<text x="20" y="116" class="play" font-size="23" fill="#f4f2ed" text-anchor="start" letter-spacing="0" >I want to know what happens</text>
-<text x="20" y="148" class="play" font-size="23" fill="#f4f2ed" text-anchor="start" letter-spacing="0" >underneath.</text>
-<text x="20" y="188" class="plex" font-size="14" fill="#dcdad5" text-anchor="start" letter-spacing="0" >Right now that means daily data structures and</text>
-<text x="20" y="210" class="plex" font-size="14" fill="#dcdad5" text-anchor="start" letter-spacing="0" >algorithms practice in Java, reading desktop and</text>
-<text x="20" y="232" class="plex" font-size="14" fill="#dcdad5" text-anchor="start" letter-spacing="0" >system code on Linux, and working toward my first</text>
-<text x="20" y="254" class="plex" font-size="14" fill="#dcdad5" text-anchor="start" letter-spacing="0" >upstream contributions.</text>
-<line x1="20" y1="288" x2="460" y2="288" stroke="#363636" stroke-dasharray="2 4"/>
-<text x="20" y="310" class="plex" font-size="11.5" fill="#f0384b" text-anchor="start" letter-spacing="3" >BASED IN</text>
-<text x="20" y="332" class="plex" font-size="14" fill="#f4f2ed" text-anchor="start" letter-spacing="0" >Bengaluru, India</text>
-<line x1="20" y1="359" x2="460" y2="359" stroke="#363636" stroke-dasharray="2 4"/>
-<text x="20" y="381" class="plex" font-size="11.5" fill="#f0384b" text-anchor="start" letter-spacing="3" >STUDYING</text>
-<text x="20" y="403" class="plex" font-size="14" fill="#f4f2ed" text-anchor="start" letter-spacing="0" >B.Tech (Hons.) CSE, Artificial Intelligence &amp;</text>
-<text x="20" y="424" class="plex" font-size="14" fill="#f4f2ed" text-anchor="start" letter-spacing="0" >Machine Learning, RV University, 2025 to present</text>
-<line x1="20" y1="451" x2="460" y2="451" stroke="#363636" stroke-dasharray="2 4"/>
-<text x="20" y="473" class="plex" font-size="11.5" fill="#f0384b" text-anchor="start" letter-spacing="3" >NOW SOLVING</text>
-<text x="20" y="495" class="plex" font-size="14" fill="#f4f2ed" text-anchor="start" letter-spacing="0" >Data Structures &amp; Algorithms in Java on LeetCode</text>
-<text x="20" y="516" class="plex" font-size="14" fill="#f4f2ed" text-anchor="start" letter-spacing="0" >and HackerRank</text>
-<line x1="20" y1="543" x2="460" y2="543" stroke="#363636" stroke-dasharray="2 4"/>
-<text x="20" y="565" class="plex" font-size="11.5" fill="#f0384b" text-anchor="start" letter-spacing="3" >RESEARCH</text>
-<text x="20" y="587" class="plex" font-size="14" fill="#f4f2ed" text-anchor="start" letter-spacing="0" >Algorithm complexity and performance tuning</text>
-<line x1="20" y1="614" x2="460" y2="614" stroke="#363636" stroke-dasharray="2 4"/>
-<text x="20" y="636" class="plex" font-size="11.5" fill="#f0384b" text-anchor="start" letter-spacing="3" >EXPLORING</text>
-<text x="20" y="658" class="plex" font-size="14" fill="#f4f2ed" text-anchor="start" letter-spacing="0" >KDE environment modules and desktop components,</text>
-<text x="20" y="679" class="plex" font-size="14" fill="#f4f2ed" text-anchor="start" letter-spacing="0" >toward upstream contributions</text>
-<text x="20" y="720" class="plex" font-size="11.5" fill="#f0384b" text-anchor="start" letter-spacing="3" >STAGED PROTOCOLS / BACKLOG</text>
-<text x="20" y="744" class="plex" font-size="14" fill="#c8102e" text-anchor="start" letter-spacing="0" >—</text>
-<text x="44" y="744" class="plex" font-size="14" fill="#dcdad5" text-anchor="start" letter-spacing="0" >Explore KDE environment modules and desktop</text>
-<text x="44" y="765" class="plex" font-size="14" fill="#dcdad5" text-anchor="start" letter-spacing="0" >components</text>
-<text x="20" y="790" class="plex" font-size="14" fill="#c8102e" text-anchor="start" letter-spacing="0" >—</text>
-<text x="44" y="790" class="plex" font-size="14" fill="#dcdad5" text-anchor="start" letter-spacing="0" >Open-source contributions to public system</text>
-<text x="44" y="811" class="plex" font-size="14" fill="#dcdad5" text-anchor="start" letter-spacing="0" >repositories</text>
+<rect x=".5" y=".5" width="479" height="849" rx="8" fill="#141426" stroke="#3a3458"/>
+<text x="20" y="52" class="play" font-size="23" fill="#f2ebff" text-anchor="start" letter-spacing="0" >I build systems where neural</text>
+<text x="20" y="84" class="play" font-size="23" fill="#f2ebff" text-anchor="start" letter-spacing="0" >algorithms meet physical data, and</text>
+<text x="20" y="116" class="play" font-size="23" fill="#f2ebff" text-anchor="start" letter-spacing="0" >I want to know what happens</text>
+<text x="20" y="148" class="play" font-size="23" fill="#f2ebff" text-anchor="start" letter-spacing="0" >underneath.</text>
+<text x="20" y="188" class="plex" font-size="14" fill="#ddd4f0" text-anchor="start" letter-spacing="0" >Right now that means daily data structures and</text>
+<text x="20" y="210" class="plex" font-size="14" fill="#ddd4f0" text-anchor="start" letter-spacing="0" >algorithms practice in Java, reading desktop and</text>
+<text x="20" y="232" class="plex" font-size="14" fill="#ddd4f0" text-anchor="start" letter-spacing="0" >system code on Linux, and working toward my first</text>
+<text x="20" y="254" class="plex" font-size="14" fill="#ddd4f0" text-anchor="start" letter-spacing="0" >upstream contributions.</text>
+<line x1="20" y1="288" x2="460" y2="288" stroke="#3a3458" stroke-dasharray="2 4"/>
+<text x="20" y="310" class="plex" font-size="11.5" fill="#c4b2fd" text-anchor="start" letter-spacing="3" >BASED IN</text>
+<text x="20" y="332" class="plex" font-size="14" fill="#f2ebff" text-anchor="start" letter-spacing="0" >Bengaluru, India</text>
+<line x1="20" y1="359" x2="460" y2="359" stroke="#3a3458" stroke-dasharray="2 4"/>
+<text x="20" y="381" class="plex" font-size="11.5" fill="#c4b2fd" text-anchor="start" letter-spacing="3" >STUDYING</text>
+<text x="20" y="403" class="plex" font-size="14" fill="#f2ebff" text-anchor="start" letter-spacing="0" >B.Tech (Hons.) CSE, Artificial Intelligence &amp;</text>
+<text x="20" y="424" class="plex" font-size="14" fill="#f2ebff" text-anchor="start" letter-spacing="0" >Machine Learning, RV University, 2025 to present</text>
+<line x1="20" y1="451" x2="460" y2="451" stroke="#3a3458" stroke-dasharray="2 4"/>
+<text x="20" y="473" class="plex" font-size="11.5" fill="#c4b2fd" text-anchor="start" letter-spacing="3" >NOW SOLVING</text>
+<text x="20" y="495" class="plex" font-size="14" fill="#f2ebff" text-anchor="start" letter-spacing="0" >Data Structures &amp; Algorithms in Java on LeetCode</text>
+<text x="20" y="516" class="plex" font-size="14" fill="#f2ebff" text-anchor="start" letter-spacing="0" >and HackerRank</text>
+<line x1="20" y1="543" x2="460" y2="543" stroke="#3a3458" stroke-dasharray="2 4"/>
+<text x="20" y="565" class="plex" font-size="11.5" fill="#c4b2fd" text-anchor="start" letter-spacing="3" >RESEARCH</text>
+<text x="20" y="587" class="plex" font-size="14" fill="#f2ebff" text-anchor="start" letter-spacing="0" >Algorithm complexity and performance tuning</text>
+<line x1="20" y1="614" x2="460" y2="614" stroke="#3a3458" stroke-dasharray="2 4"/>
+<text x="20" y="636" class="plex" font-size="11.5" fill="#c4b2fd" text-anchor="start" letter-spacing="3" >EXPLORING</text>
+<text x="20" y="658" class="plex" font-size="14" fill="#f2ebff" text-anchor="start" letter-spacing="0" >KDE environment modules and desktop components,</text>
+<text x="20" y="679" class="plex" font-size="14" fill="#f2ebff" text-anchor="start" letter-spacing="0" >toward upstream contributions</text>
+<text x="20" y="720" class="plex" font-size="11.5" fill="#c4b2fd" text-anchor="start" letter-spacing="3" >STAGED PROTOCOLS / BACKLOG</text>
+<text x="20" y="744" class="plex" font-size="14" fill="#a78bfa" text-anchor="start" letter-spacing="0" >—</text>
+<text x="44" y="744" class="plex" font-size="14" fill="#ddd4f0" text-anchor="start" letter-spacing="0" >Explore KDE environment modules and desktop</text>
+<text x="44" y="765" class="plex" font-size="14" fill="#ddd4f0" text-anchor="start" letter-spacing="0" >components</text>
+<text x="20" y="790" class="plex" font-size="14" fill="#a78bfa" text-anchor="start" letter-spacing="0" >—</text>
+<text x="44" y="790" class="plex" font-size="14" fill="#ddd4f0" text-anchor="start" letter-spacing="0" >Open-source contributions to public system</text>
+<text x="44" y="811" class="plex" font-size="14" fill="#ddd4f0" text-anchor="start" letter-spacing="0" >repositories</text>
 <rect x="1" y="1" width="478" height="848" rx="8" filter="url(#grain)" opacity=".045" pointer-events="none"/>
 </svg>

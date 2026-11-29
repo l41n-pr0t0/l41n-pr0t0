@@ -1,6 +1,9 @@
 # Everything the profile says lives here. Edit, push, and the Action re-renders.
 # Plain text only: emoji and other symbols are stripped when rendered.
 
+# Colour theme: "manga" (black, paper, blood red) or "lainwired" (the KDE desktop scheme).
+theme: "lainwired"
+
 profile:
   name: "Harshul Kala | Navi"
   handle: "l41n-pr0t0"
@@ -108,7 +111,7 @@ pinned_overrides:
 system:  # written by `python build.py --sync-system`
   user: "l41n-pr0t0"
   host: "wirednavi0x17"
-  os: "Fedora Linux 45 (KDE Plasma Desktop Edition) x86_64"
+  os: "Fedora Linux 45 x86_64"
   kernel: "Linux 7.3.6-300.fc45.x86_64"
   machine: "Lenovo Legion Pro 7 16IRX8H"
   desktop: "KDE Plasma 6.8.3 (Wayland)"
