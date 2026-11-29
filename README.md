@@ -12,7 +12,7 @@
 
 <picture><source media="(min-width: 701px)" srcset="assets/layer-02.svg?v=87c584c2"><img src="assets/m/layer-02.svg?v=4c0a9d54" width="100%" alt="Layer 02, Forest of Temptation: pinned repositories"></picture>
 <!--PINNED:START-->
-<a href="https://github.com/l41n-pr0t0/Enigmaa"><picture><source media="(min-width: 701px)" srcset="assets/pinned/Enigmaa.svg?v=c6b1dc43"><img src="assets/m/pinned/Enigmaa.svg?v=d5d3e473" width="49%" alt="Enigmaa repository card"></picture></a> <a href="https://github.com/l41n-pr0t0/l41n-pr0t0"><picture><source media="(min-width: 701px)" srcset="assets/pinned/l41n-pr0t0.svg?v=e4feea5d"><img src="assets/m/pinned/l41n-pr0t0.svg?v=a05c129d" width="49%" alt="l41n-pr0t0 repository card"></picture></a>
+<a href="https://github.com/l41n-pr0t0/Enigmaa"><picture><source media="(min-width: 701px)" srcset="assets/pinned/Enigmaa.svg?v=c6b1dc43"><img src="assets/m/pinned/Enigmaa.svg?v=d5d3e473" width="49%" alt="Enigmaa repository card"></picture></a> <a href="https://github.com/l41n-pr0t0/l41n-pr0t0"><picture><source media="(min-width: 701px)" srcset="assets/pinned/l41n-pr0t0.svg?v=d9f376ee"><img src="assets/m/pinned/l41n-pr0t0.svg?v=ad717166" width="49%" alt="l41n-pr0t0 repository card"></picture></a>
 <a href="https://github.com/l41n-pr0t0/TouchpadFlow"><picture><source media="(min-width: 701px)" srcset="assets/pinned/TouchpadFlow.svg?v=008745df"><img src="assets/m/pinned/TouchpadFlow.svg?v=c7b3d6d6" width="49%" alt="TouchpadFlow repository card"></picture></a> <a href="https://github.com/l41n-pr0t0/Fedora-2026"><picture><source media="(min-width: 701px)" srcset="assets/pinned/Fedora-2026.svg?v=6920952d"><img src="assets/m/pinned/Fedora-2026.svg?v=be510700" width="49%" alt="Fedora-2026 repository card"></picture></a>
 <!--PINNED:END-->
 
@@ -24,7 +24,7 @@
 
 <picture><source media="(min-width: 701px)" srcset="assets/layer-05.svg?v=8a0a80ad"><img src="assets/m/layer-05.svg?v=acae474f" width="100%" alt="Layer 05, Sea of Corpses: activity"></picture>
 <picture><source media="(min-width: 701px)" srcset="assets/signal.svg?v=0866b7e9"><img src="assets/m/signal.svg?v=2000231b" width="100%" alt="Steins;Gate nixie tube divergence meter and live GitHub statistics."></picture>
-<img src="assets/snake-dark.svg?v=44495bf3" width="100%" alt="Contribution graph being eaten by a snake, re-rendered daily.">
+<img src="assets/snake-dark.svg?v=e708ede5" width="100%" alt="Contribution graph being eaten by a snake, re-rendered daily.">
 
 <picture><source media="(min-width: 701px)" srcset="assets/layer-06.svg?v=1edfaada"><img src="assets/m/layer-06.svg?v=fd9ca875" width="100%" alt="Layer 06, Capital of the Unreturned: contact"></picture>
 
