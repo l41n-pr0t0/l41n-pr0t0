@@ -1,11 +1,11 @@
-<picture><source media="(min-width: 701px)" srcset="assets/hero.svg?v=c1bf2421"><img src="assets/m/hero.svg?v=7f308444" width="100%" alt="Harshul Kala | Navi (l41n-pr0t0). CSE undergraduate at RV University working on AI, machine learning and Linux systems."></picture>
+<picture><source media="(min-width: 701px)" srcset="assets/hero.svg?v=f1faae45"><img src="assets/m/hero.svg?v=7f308444" width="100%" alt="Harshul Kala | Navi (l41n-pr0t0). CSE undergraduate at RV University working on AI, machine learning and Linux systems."></picture>
 
 <p align="center">
   <a href="https://in.linkedin.com/in/haru-l41n-pr0t0"><img src="https://img.shields.io/badge/LinkedIn-haru--l41n--pr0t0-a78bfa?style=for-the-badge&labelColor=000000&logo=linkedin&logoColor=f4f2ed" alt="LinkedIn haru-l41n-pr0t0"></a>
   <img src="https://img.shields.io/badge/Discord-lain__0x00.navi-a78bfa?style=for-the-badge&labelColor=000000&logo=discord&logoColor=f4f2ed" alt="Discord lain_0x00.navi">
 </p>
 
-<picture><source media="(min-width: 701px)" srcset="assets/abyss.svg?v=4b5b55b8"><img src="assets/m/abyss.svg?v=9047a24f" width="100%" alt="Harshul's descent, drawn as a Made in Abyss cross-section: seven layers from enrolling at RV University to KDE contributions and the unknown below, with a whistle rank earned from contributions."></picture>
+<picture><source media="(min-width: 701px)" srcset="assets/abyss.svg?v=041fef8f"><img src="assets/m/abyss.svg?v=b2ebce1f" width="100%" alt="Harshul's descent, drawn as a Made in Abyss cross-section: seven layers from enrolling at RV University to KDE contributions and the unknown below, with a whistle rank earned from contributions."></picture>
 
 <picture><source media="(min-width: 701px)" srcset="assets/layer-01.svg?v=b04cc05e"><img src="assets/m/layer-01.svg?v=b367b1a1" width="100%" alt="Layer 01, Edge of the Abyss: about"></picture>
 <picture><source media="(min-width: 701px)" srcset="assets/about.svg?v=099f82fa"><img src="assets/m/about.svg?v=4b671f70" width="100%" alt="About Harshul: studies AI and machine learning at RV University, practises data structures and algorithms in Java daily, and is working toward upstream open-source contributions."></picture>
@@ -23,7 +23,7 @@
 <picture><source media="(min-width: 701px)" srcset="assets/system.svg?v=fc4959ca"><img src="assets/m/system.svg?v=ae2955a7" width="100%" alt="System specification of the daily driver, read from fastfetch."></picture>
 
 <picture><source media="(min-width: 701px)" srcset="assets/layer-05.svg?v=8a0a80ad"><img src="assets/m/layer-05.svg?v=acae474f" width="100%" alt="Layer 05, Sea of Corpses: activity"></picture>
-<picture><source media="(min-width: 701px)" srcset="assets/signal.svg?v=0c4a067a"><img src="assets/m/signal.svg?v=126302bc" width="100%" alt="Steins;Gate nixie tube divergence meter and live GitHub statistics."></picture>
+<picture><source media="(min-width: 701px)" srcset="assets/signal.svg?v=b6702fca"><img src="assets/m/signal.svg?v=b73f5189" width="100%" alt="Steins;Gate nixie tube divergence meter and live GitHub statistics."></picture>
 <img src="assets/snake-dark.svg?v=10d00a06" width="100%" alt="Contribution graph being eaten by a snake, re-rendered daily.">
 
 <picture><source media="(min-width: 701px)" srcset="assets/layer-06.svg?v=1edfaada"><img src="assets/m/layer-06.svg?v=fd9ca875" width="100%" alt="Layer 06, Capital of the Unreturned: contact"></picture>
