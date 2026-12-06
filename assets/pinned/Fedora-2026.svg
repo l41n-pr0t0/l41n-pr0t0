@@ -14,7 +14,7 @@
 <text x="24" y="302" class="bebas" font-size="22" fill="#c4b2fd" text-anchor="start" letter-spacing="1" >04</text>
 <text x="52" y="303" class="bebas" font-size="32" fill="#f2ebff" text-anchor="start" letter-spacing="0.5" >Fedora-2026</text>
 <polygon points="455.6,283.5 457.6,288.3 462.7,288.7 458.8,292.0 460.0,297.1 455.6,294.4 451.2,297.1 452.4,292.0 448.5,288.7 453.6,288.3" fill="none" stroke="#aa96c8" stroke-width="1.2" stroke-linejoin="round"/>
-<text x="476" y="297" class="plex" font-size="14" fill="#ddd4f0" text-anchor="end" letter-spacing="0" >1</text>
+<text x="476" y="297" class="plex" font-size="14" fill="#ddd4f0" text-anchor="end" letter-spacing="0" >2</text>
 <text x="24" y="330" class="plex" font-size="12.5" fill="#aa96c8" text-anchor="start" letter-spacing="0" >Andromeda launcher open over the desktop. My customization of</text>
 <text x="24" y="350" class="plex" font-size="12.5" fill="#aa96c8" text-anchor="start" letter-spacing="0" >fedora</text>
 <rect x="24" y="366" width="47" height="26" rx="13" fill="none" stroke="#3a3458"/>

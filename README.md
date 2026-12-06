@@ -1,4 +1,4 @@
-<picture><source media="(min-width: 701px)" srcset="assets/hero.svg?v=6d0ad2cc"><img src="assets/m/hero.svg?v=7f308444" width="100%" alt="Harshul Kala | Navi (l41n-pr0t0). CSE undergraduate at RV University working on AI, machine learning and Linux systems."></picture>
+<picture><source media="(min-width: 701px)" srcset="assets/hero.svg?v=1266b4b0"><img src="assets/m/hero.svg?v=7f308444" width="100%" alt="Harshul Kala | Navi (l41n-pr0t0). CSE undergraduate at RV University working on AI, machine learning and Linux systems."></picture>
 
 <p align="center">
   <a href="https://in.linkedin.com/in/haru-l41n-pr0t0"><img src="https://img.shields.io/badge/LinkedIn-haru--l41n--pr0t0-a78bfa?style=for-the-badge&labelColor=000000&logo=linkedin&logoColor=f4f2ed" alt="LinkedIn haru-l41n-pr0t0"></a>
@@ -13,7 +13,7 @@
 <picture><source media="(min-width: 701px)" srcset="assets/layer-02.svg?v=87c584c2"><img src="assets/m/layer-02.svg?v=4c0a9d54" width="100%" alt="Layer 02, Forest of Temptation: pinned repositories"></picture>
 <!--PINNED:START-->
 <a href="https://github.com/l41n-pr0t0/Enigmaa"><picture><source media="(min-width: 701px)" srcset="assets/pinned/Enigmaa.svg?v=c6b1dc43"><img src="assets/m/pinned/Enigmaa.svg?v=d5d3e473" width="49%" alt="Enigmaa repository card"></picture></a> <a href="https://github.com/l41n-pr0t0/l41n-pr0t0"><picture><source media="(min-width: 701px)" srcset="assets/pinned/l41n-pr0t0.svg?v=d9f376ee"><img src="assets/m/pinned/l41n-pr0t0.svg?v=ad717166" width="49%" alt="l41n-pr0t0 repository card"></picture></a>
-<a href="https://github.com/l41n-pr0t0/TouchpadFlow"><picture><source media="(min-width: 701px)" srcset="assets/pinned/TouchpadFlow.svg?v=008745df"><img src="assets/m/pinned/TouchpadFlow.svg?v=c7b3d6d6" width="49%" alt="TouchpadFlow repository card"></picture></a> <a href="https://github.com/l41n-pr0t0/Fedora-2026"><picture><source media="(min-width: 701px)" srcset="assets/pinned/Fedora-2026.svg?v=db214f76"><img src="assets/m/pinned/Fedora-2026.svg?v=ae23ffef" width="49%" alt="Fedora-2026 repository card"></picture></a>
+<a href="https://github.com/l41n-pr0t0/TouchpadFlow"><picture><source media="(min-width: 701px)" srcset="assets/pinned/TouchpadFlow.svg?v=008745df"><img src="assets/m/pinned/TouchpadFlow.svg?v=c7b3d6d6" width="49%" alt="TouchpadFlow repository card"></picture></a> <a href="https://github.com/l41n-pr0t0/Fedora-2026"><picture><source media="(min-width: 701px)" srcset="assets/pinned/Fedora-2026.svg?v=4221c6ad"><img src="assets/m/pinned/Fedora-2026.svg?v=f8a4b4c5" width="49%" alt="Fedora-2026 repository card"></picture></a>
 <!--PINNED:END-->
 
 <picture><source media="(min-width: 701px)" srcset="assets/layer-03.svg?v=aa73d561"><img src="assets/m/layer-03.svg?v=f8e397c7" width="100%" alt="Layer 03, Great Fault: toolkit"></picture>
@@ -23,7 +23,7 @@
 <picture><source media="(min-width: 701px)" srcset="assets/system.svg?v=fc4959ca"><img src="assets/m/system.svg?v=ae2955a7" width="100%" alt="System specification of the daily driver, read from fastfetch."></picture>
 
 <picture><source media="(min-width: 701px)" srcset="assets/layer-05.svg?v=8a0a80ad"><img src="assets/m/layer-05.svg?v=acae474f" width="100%" alt="Layer 05, Sea of Corpses: activity"></picture>
-<picture><source media="(min-width: 701px)" srcset="assets/signal.svg?v=cdb8a350"><img src="assets/m/signal.svg?v=358abe09" width="100%" alt="Steins;Gate nixie tube divergence meter and live GitHub statistics."></picture>
+<picture><source media="(min-width: 701px)" srcset="assets/signal.svg?v=34f3e583"><img src="assets/m/signal.svg?v=842184d4" width="100%" alt="Steins;Gate nixie tube divergence meter and live GitHub statistics."></picture>
 <img src="assets/snake-dark.svg?v=97702aae" width="100%" alt="Contribution graph being eaten by a snake, re-rendered daily.">
 
 <picture><source media="(min-width: 701px)" srcset="assets/layer-06.svg?v=1edfaada"><img src="assets/m/layer-06.svg?v=fd9ca875" width="100%" alt="Layer 06, Capital of the Unreturned: contact"></picture>
