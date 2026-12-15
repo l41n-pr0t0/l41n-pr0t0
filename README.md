@@ -23,8 +23,8 @@
 <picture><source media="(min-width: 701px)" srcset="assets/system.svg?v=fc4959ca"><img src="assets/m/system.svg?v=ae2955a7" width="100%" alt="System specification of the daily driver, read from fastfetch."></picture>
 
 <picture><source media="(min-width: 701px)" srcset="assets/layer-05.svg?v=8a0a80ad"><img src="assets/m/layer-05.svg?v=acae474f" width="100%" alt="Layer 05, Sea of Corpses: activity"></picture>
-<picture><source media="(min-width: 701px)" srcset="assets/signal.svg?v=e76c0363"><img src="assets/m/signal.svg?v=a37633de" width="100%" alt="Steins;Gate nixie tube divergence meter and live GitHub statistics."></picture>
-<img src="assets/snake-dark.svg?v=f4495982" width="100%" alt="Contribution graph being eaten by a snake, re-rendered daily.">
+<picture><source media="(min-width: 701px)" srcset="assets/signal.svg?v=1a3bab67"><img src="assets/m/signal.svg?v=c76b24d3" width="100%" alt="Steins;Gate nixie tube divergence meter and live GitHub statistics."></picture>
+<img src="assets/snake-dark.svg?v=d663997c" width="100%" alt="Contribution graph being eaten by a snake, re-rendered daily.">
 
 <picture><source media="(min-width: 701px)" srcset="assets/layer-06.svg?v=1edfaada"><img src="assets/m/layer-06.svg?v=fd9ca875" width="100%" alt="Layer 06, Capital of the Unreturned: contact"></picture>
 
