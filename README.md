@@ -1,4 +1,4 @@
-<picture><source media="(min-width: 701px)" srcset="assets/hero.svg?v=9dbc21ed"><img src="assets/m/hero.svg?v=7f308444" width="100%" alt="Harshul Kala | Navi (l41n-pr0t0). CSE undergraduate at RV University working on AI, machine learning and Linux systems."></picture>
+<picture><source media="(min-width: 701px)" srcset="assets/hero.svg?v=709c1901"><img src="assets/m/hero.svg?v=7f308444" width="100%" alt="Harshul Kala | Navi (l41n-pr0t0). CSE undergraduate at RV University working on AI, machine learning and Linux systems."></picture>
 
 <p align="center">
   <a href="https://in.linkedin.com/in/haru-l41n-pr0t0"><img src="https://img.shields.io/badge/LinkedIn-haru--l41n--pr0t0-a78bfa?style=for-the-badge&labelColor=000000&logo=linkedin&logoColor=f4f2ed" alt="LinkedIn haru-l41n-pr0t0"></a>
@@ -23,7 +23,7 @@
 <picture><source media="(min-width: 701px)" srcset="assets/system.svg?v=fc4959ca"><img src="assets/m/system.svg?v=ae2955a7" width="100%" alt="System specification of the daily driver, read from fastfetch."></picture>
 
 <picture><source media="(min-width: 701px)" srcset="assets/layer-05.svg?v=8a0a80ad"><img src="assets/m/layer-05.svg?v=acae474f" width="100%" alt="Layer 05, Sea of Corpses: activity"></picture>
-<picture><source media="(min-width: 701px)" srcset="assets/signal.svg?v=80da6c4f"><img src="assets/m/signal.svg?v=f05897b0" width="100%" alt="Steins;Gate nixie tube divergence meter and live GitHub statistics."></picture>
+<picture><source media="(min-width: 701px)" srcset="assets/signal.svg?v=dc175da5"><img src="assets/m/signal.svg?v=87634632" width="100%" alt="Steins;Gate nixie tube divergence meter and live GitHub statistics."></picture>
 <img src="assets/snake-dark.svg?v=ef07f652" width="100%" alt="Contribution graph being eaten by a snake, re-rendered daily.">
 
 <picture><source media="(min-width: 701px)" srcset="assets/layer-06.svg?v=1edfaada"><img src="assets/m/layer-06.svg?v=fd9ca875" width="100%" alt="Layer 06, Capital of the Unreturned: contact"></picture>
